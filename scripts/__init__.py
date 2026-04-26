@@ -1,0 +1,2 @@
+"""CARLA scenario scripts package."""
+
