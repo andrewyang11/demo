@@ -1,0 +1,875 @@
+Event_ID,Event_UID,Algorithm,Seed,Run_Tag,Start_Time,End_Time,Success,Invalid_LC,Reason,Side,Target_Lane,Lag_Vehicle_ID,Gain,Threshold,Politeness
+1,standard_mobil_seed7_00001,standard_mobil,7,,27.0500,34.9000,0,1,lane_change_timeout,left,"(47, 5)",,1.94926,0.20000,0.35000
+2,standard_mobil_seed7_00002,standard_mobil,7,,88.6000,91.7000,1,0,lane_change_completed,left,"(39, 5)",,1.05379,0.20000,0.35000
+0,standard_mobil_seed7_summary,standard_mobil,7,,120.0500,120.0500,1,0,run_summary|completed=1|events=2|reason=duration_reached,,,,,,
+1,standard_mobil_seed8_00001,standard_mobil,8,,11.3500,19.1500,0,1,lane_change_timeout,left,"(48, 5)",,1.84850,0.20000,0.35000
+2,standard_mobil_seed8_00002,standard_mobil,8,,25.7500,33.6000,0,1,lane_change_timeout,left,"(47, 5)",,3.67228,0.20000,0.35000
+3,standard_mobil_seed8_00003,standard_mobil,8,,83.3000,85.2500,1,0,lane_change_completed,left,"(39, 5)",,1.41759,0.20000,0.35000
+0,standard_mobil_seed8_summary,standard_mobil,8,,120.0500,120.0500,1,0,run_summary|completed=1|events=3|reason=duration_reached,,,,,,
+1,standard_mobil_seed9_00001,standard_mobil,9,,28.9500,36.8000,0,1,lane_change_timeout,left,"(47, 5)",,1.66670,0.20000,0.35000
+2,standard_mobil_seed9_00002,standard_mobil,9,,91.9500,99.9000,0,1,lane_change_timeout,left,"(41, 5)",,2.50635,0.20000,0.35000
+3,standard_mobil_seed9_00003,standard_mobil,9,,102.5000,104.5500,1,0,lane_change_completed,left,"(41, 5)",,1.23374,0.20000,0.35000
+0,standard_mobil_seed9_summary,standard_mobil,9,,120.0500,120.0500,1,0,run_summary|completed=1|events=3|reason=duration_reached,,,,,,
+1,carla_seed10_00001,carla,10,,3.5000,3.5000,1,0,detected_lane_transition,unknown,"(49, 3)",,,,
+2,carla_seed10_00002,carla,10,,5.0500,5.0500,1,0,detected_lane_transition,unknown,"(49, 4)",,,,
+3,carla_seed10_00003,carla,10,,7.8500,7.8500,1,0,detected_lane_transition,unknown,"(902, 4)",,,,
+4,carla_seed10_00004,carla,10,,10.0500,10.0500,1,0,detected_lane_transition,unknown,"(48, 4)",,,,
+5,carla_seed10_00005,carla,10,,18.1500,18.1500,1,0,detected_lane_transition,unknown,"(775, 4)",,,,
+6,carla_seed10_00006,carla,10,,21.4500,21.4500,1,0,detected_lane_transition,unknown,"(47, 4)",,,,
+7,carla_seed10_00007,carla,10,,26.9000,26.9000,1,0,detected_lane_transition,unknown,"(1073, 4)",,,,
+8,carla_seed10_00008,carla,10,,30.5000,30.5000,1,0,detected_lane_transition,unknown,"(46, 4)",,,,
+9,carla_seed10_00009,carla,10,,37.3500,37.3500,1,0,detected_lane_transition,unknown,"(144, 4)",,,,
+10,carla_seed10_00010,carla,10,,40.9500,40.9500,1,0,detected_lane_transition,unknown,"(45, 4)",,,,
+11,carla_seed10_00011,carla,10,,68.5000,68.5000,1,0,detected_lane_transition,unknown,"(6, 4)",,,,
+12,carla_seed10_00012,carla,10,,72.1500,72.1500,1,0,detected_lane_transition,unknown,"(41, 4)",,,,
+13,carla_seed10_00013,carla,10,,84.5500,84.5500,1,0,detected_lane_transition,unknown,"(41, 5)",,,,
+14,carla_seed10_00014,carla,10,,88.0000,88.0000,1,0,detected_lane_transition,unknown,"(1400, 5)",,,,
+15,carla_seed10_00015,carla,10,,93.9000,93.9000,1,0,detected_lane_transition,unknown,"(40, 5)",,,,
+16,carla_seed10_00016,carla,10,,105.0000,105.0000,1,0,detected_lane_transition,unknown,"(1185, 5)",,,,
+17,carla_seed10_00017,carla,10,,108.2500,108.2500,1,0,detected_lane_transition,unknown,"(39, 5)",,,,
+18,carla_seed10_00018,carla,10,,117.5500,117.5500,1,0,detected_lane_transition,unknown,"(1092, 5)",,,,
+0,carla_seed10_summary,carla,10,,120.0500,120.0500,1,0,run_summary|completed=1|events=18|reason=duration_reached,,,,,,
+0,standard_mobil_seed10_summary,standard_mobil,10,,84.6500,84.6500,0,1,run_summary|completed=0|events=0|reason=cleanup_before_normal_finish,,,,,,
+1,standard_mobil_seed10_00001,standard_mobil,10,,4.4000,6.5000,1,0,lane_change_completed,right,"(49, 6)",,2.77070,0.20000,0.35000
+2,standard_mobil_seed10_00002,standard_mobil,10,,30.8500,33.7000,1,0,lane_change_completed,left,"(47, 5)",,1.67190,0.20000,0.35000
+3,standard_mobil_seed10_00003,standard_mobil,10,,38.9000,46.8500,0,1,lane_change_timeout,left,"(46, 4)",,0.83265,0.20000,0.35000
+4,standard_mobil_seed10_00004,standard_mobil,10,,93.3000,101.2500,0,1,lane_change_timeout,left,"(41, 4)",,0.61860,0.20000,0.35000
+0,standard_mobil_seed10_summary,standard_mobil,10,,120.0500,120.0500,1,0,run_summary|completed=1|events=4|reason=duration_reached,,,,,,
+1,carla_seed10_00001,carla,10,,3.4000,3.4000,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed10_00002,carla,10,,4.8500,4.8500,1,0,detected_lane_transition,unknown,"(49, 4)",,,,
+3,carla_seed10_00003,carla,10,,7.8000,7.8000,1,0,detected_lane_transition,unknown,"(902, 4)",,,,
+4,carla_seed10_00004,carla,10,,10.0000,10.0000,1,0,detected_lane_transition,unknown,"(48, 4)",,,,
+5,carla_seed10_00005,carla,10,,18.1500,18.1500,1,0,detected_lane_transition,unknown,"(775, 4)",,,,
+6,carla_seed10_00006,carla,10,,21.4000,21.4000,1,0,detected_lane_transition,unknown,"(47, 4)",,,,
+7,carla_seed10_00007,carla,10,,26.9000,26.9000,1,0,detected_lane_transition,unknown,"(1073, 4)",,,,
+8,carla_seed10_00008,carla,10,,30.4500,30.4500,1,0,detected_lane_transition,unknown,"(46, 4)",,,,
+9,carla_seed10_00009,carla,10,,37.3500,37.3500,1,0,detected_lane_transition,unknown,"(144, 4)",,,,
+10,carla_seed10_00010,carla,10,,40.9500,40.9500,1,0,detected_lane_transition,unknown,"(45, 4)",,,,
+11,carla_seed10_00011,carla,10,,68.4000,68.4000,1,0,detected_lane_transition,unknown,"(6, 4)",,,,
+12,carla_seed10_00012,carla,10,,72.1000,72.1000,1,0,detected_lane_transition,unknown,"(41, 4)",,,,
+13,carla_seed10_00013,carla,10,,85.8500,85.8500,1,0,detected_lane_transition,unknown,"(41, 3)",,,,
+14,carla_seed10_00014,carla,10,,87.9500,87.9500,1,0,detected_lane_transition,unknown,"(1400, 3)",,,,
+15,carla_seed10_00015,carla,10,,94.5500,94.5500,1,0,detected_lane_transition,unknown,"(40, 3)",,,,
+16,carla_seed10_00016,carla,10,,104.4000,104.4000,1,0,detected_lane_transition,unknown,"(1185, 3)",,,,
+17,carla_seed10_00017,carla,10,,107.1000,107.1000,1,0,detected_lane_transition,unknown,"(39, 3)",,,,
+18,carla_seed10_00018,carla,10,,113.7500,113.7500,1,0,detected_lane_transition,unknown,"(39, 4)",,,,
+19,carla_seed10_00019,carla,10,,114.3000,114.3000,1,0,detected_lane_transition,unknown,"(1092, 4)",,,,
+20,carla_seed10_00020,carla,10,,118.4000,118.4000,1,0,detected_lane_transition,unknown,"(38, 4)",,,,
+0,carla_seed10_summary,carla,10,,120.0500,120.0500,1,0,run_summary|completed=1|events=20|reason=duration_reached,,,,,,
+1,carla_seed1_00001,carla,1,carla_seed1,3.7000,3.7000,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed1_00002,carla,1,carla_seed1,5.0500,5.0500,1,0,detected_lane_transition,unknown,"(49, 6)",,,,
+3,carla_seed1_00003,carla,1,carla_seed1,8.1000,8.1000,1,0,detected_lane_transition,unknown,"(902, 6)",,,,
+4,carla_seed1_00004,carla,1,carla_seed1,10.1500,10.1500,1,0,detected_lane_transition,unknown,"(48, 6)",,,,
+5,carla_seed1_00005,carla,1,carla_seed1,13.2500,13.2500,1,0,detected_lane_transition,unknown,"(775, 6)",,,,
+6,carla_seed1_00006,carla,1,carla_seed1,15.2000,15.2000,1,0,detected_lane_transition,unknown,"(779, 2)",,,,
+7,carla_seed1_00007,carla,1,carla_seed1,15.3000,15.3000,1,0,detected_lane_transition,unknown,"(775, 6)",,,,
+8,carla_seed1_00008,carla,1,carla_seed1,15.4000,15.4000,1,0,detected_lane_transition,unknown,"(47, 6)",,,,
+9,carla_seed1_00009,carla,1,carla_seed1,26.3500,26.3500,1,0,detected_lane_transition,unknown,"(47, 5)",,,,
+10,carla_seed1_00010,carla,1,carla_seed1,26.5500,26.5500,1,0,detected_lane_transition,unknown,"(1073, 5)",,,,
+11,carla_seed1_00011,carla,1,carla_seed1,32.8500,32.8500,1,0,detected_lane_transition,unknown,"(46, 5)",,,,
+12,carla_seed1_00012,carla,1,carla_seed1,40.6500,40.6500,1,0,detected_lane_transition,unknown,"(144, 5)",,,,
+13,carla_seed1_00013,carla,1,carla_seed1,44.5500,44.5500,1,0,detected_lane_transition,unknown,"(45, 5)",,,,
+14,carla_seed1_00014,carla,1,carla_seed1,75.5000,75.5000,1,0,detected_lane_transition,unknown,"(6, 5)",,,,
+15,carla_seed1_00015,carla,1,carla_seed1,79.2000,79.2000,1,0,detected_lane_transition,unknown,"(41, 5)",,,,
+16,carla_seed1_00016,carla,1,carla_seed1,92.9500,92.9500,1,0,detected_lane_transition,unknown,"(41, 6)",,,,
+17,carla_seed1_00017,carla,1,carla_seed1,96.9500,96.9500,1,0,detected_lane_transition,unknown,"(1400, 6)",,,,
+18,carla_seed1_00018,carla,1,carla_seed1,102.8500,102.8500,1,0,detected_lane_transition,unknown,"(40, 6)",,,,
+19,carla_seed1_00019,carla,1,carla_seed1,111.9000,111.9000,1,0,detected_lane_transition,unknown,"(40, 5)",,,,
+20,carla_seed1_00020,carla,1,carla_seed1,112.8000,112.8000,1,0,detected_lane_transition,unknown,"(1185, 5)",,,,
+21,carla_seed1_00021,carla,1,carla_seed1,116.9500,116.9500,1,0,detected_lane_transition,unknown,"(39, 5)",,,,
+0,carla_seed1_summary,carla,1,carla_seed1,120.0500,120.0500,1,0,run_summary|completed=1|events=21|reason=duration_reached,,,,,,
+1,carla_seed2_00001,carla,2,carla_seed2,3.4000,3.4000,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed2_00002,carla,2,carla_seed2,4.8000,4.8000,1,0,detected_lane_transition,unknown,"(49, 4)",,,,
+3,carla_seed2_00003,carla,2,carla_seed2,7.6500,7.6500,1,0,detected_lane_transition,unknown,"(902, 4)",,,,
+4,carla_seed2_00004,carla,2,carla_seed2,9.7500,9.7500,1,0,detected_lane_transition,unknown,"(48, 4)",,,,
+5,carla_seed2_00005,carla,2,carla_seed2,13.0000,13.0000,1,0,detected_lane_transition,unknown,"(775, 4)",,,,
+6,carla_seed2_00006,carla,2,carla_seed2,15.3000,15.3000,1,0,detected_lane_transition,unknown,"(47, 4)",,,,
+7,carla_seed2_00007,carla,2,carla_seed2,20.4000,20.4000,1,0,detected_lane_transition,unknown,"(1073, 4)",,,,
+8,carla_seed2_00008,carla,2,carla_seed2,23.8000,23.8000,1,0,detected_lane_transition,unknown,"(46, 4)",,,,
+9,carla_seed2_00009,carla,2,carla_seed2,29.9500,29.9500,1,0,detected_lane_transition,unknown,"(144, 4)",,,,
+10,carla_seed2_00010,carla,2,carla_seed2,33.1000,33.1000,1,0,detected_lane_transition,unknown,"(45, 4)",,,,
+11,carla_seed2_00011,carla,2,carla_seed2,59.3000,59.3000,1,0,detected_lane_transition,unknown,"(6, 4)",,,,
+12,carla_seed2_00012,carla,2,carla_seed2,62.5500,62.5500,1,0,detected_lane_transition,unknown,"(41, 4)",,,,
+13,carla_seed2_00013,carla,2,carla_seed2,78.6000,78.6000,1,0,detected_lane_transition,unknown,"(1400, 4)",,,,
+14,carla_seed2_00014,carla,2,carla_seed2,84.7000,84.7000,1,0,detected_lane_transition,unknown,"(1421, -1)",,,,
+15,carla_seed2_00015,carla,2,carla_seed2,85.0000,85.0000,1,0,detected_lane_transition,unknown,"(1400, 4)",,,,
+16,carla_seed2_00016,carla,2,carla_seed2,85.2500,85.2500,1,0,detected_lane_transition,unknown,"(40, 4)",,,,
+17,carla_seed2_00017,carla,2,carla_seed2,96.8500,96.8500,1,0,detected_lane_transition,unknown,"(1185, 4)",,,,
+18,carla_seed2_00018,carla,2,carla_seed2,100.3000,100.3000,1,0,detected_lane_transition,unknown,"(39, 4)",,,,
+19,carla_seed2_00019,carla,2,carla_seed2,108.9000,108.9000,1,0,detected_lane_transition,unknown,"(1092, 4)",,,,
+20,carla_seed2_00020,carla,2,carla_seed2,112.7500,112.7500,1,0,detected_lane_transition,unknown,"(38, 4)",,,,
+21,carla_seed2_00021,carla,2,carla_seed2,114.3000,114.3000,1,0,detected_lane_transition,unknown,"(38, 5)",,,,
+0,carla_seed2_summary,carla,2,carla_seed2,120.0500,120.0500,1,0,run_summary|completed=1|events=21|reason=duration_reached,,,,,,
+1,carla_seed3_00001,carla,3,carla_seed3,3.4000,3.4000,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed3_00002,carla,3,carla_seed3,4.8000,4.8000,1,0,detected_lane_transition,unknown,"(49, 6)",,,,
+3,carla_seed3_00003,carla,3,carla_seed3,7.5500,7.5500,1,0,detected_lane_transition,unknown,"(902, 6)",,,,
+4,carla_seed3_00004,carla,3,carla_seed3,9.6000,9.6000,1,0,detected_lane_transition,unknown,"(48, 6)",,,,
+5,carla_seed3_00005,carla,3,carla_seed3,15.0000,15.0000,1,0,detected_lane_transition,unknown,"(48, 5)",,,,
+6,carla_seed3_00006,carla,3,carla_seed3,15.2000,15.2000,1,0,detected_lane_transition,unknown,"(775, 5)",,,,
+7,carla_seed3_00007,carla,3,carla_seed3,18.0000,18.0000,1,0,detected_lane_transition,unknown,"(47, 5)",,,,
+8,carla_seed3_00008,carla,3,carla_seed3,22.1000,22.1000,1,0,detected_lane_transition,unknown,"(1073, 5)",,,,
+9,carla_seed3_00009,carla,3,carla_seed3,24.7000,24.7000,1,0,detected_lane_transition,unknown,"(46, 5)",,,,
+10,carla_seed3_00010,carla,3,carla_seed3,29.4500,29.4500,1,0,detected_lane_transition,unknown,"(144, 5)",,,,
+11,carla_seed3_00011,carla,3,carla_seed3,31.8000,31.8000,1,0,detected_lane_transition,unknown,"(45, 5)",,,,
+12,carla_seed3_00012,carla,3,carla_seed3,56.4000,56.4000,1,0,detected_lane_transition,unknown,"(6, 5)",,,,
+13,carla_seed3_00013,carla,3,carla_seed3,59.9500,59.9500,1,0,detected_lane_transition,unknown,"(41, 5)",,,,
+14,carla_seed3_00014,carla,3,carla_seed3,67.9000,67.9000,1,0,detected_lane_transition,unknown,"(41, 6)",,,,
+15,carla_seed3_00015,carla,3,carla_seed3,75.5000,75.5000,1,0,detected_lane_transition,unknown,"(1400, 6)",,,,
+16,carla_seed3_00016,carla,3,carla_seed3,78.3000,78.3000,1,0,detected_lane_transition,unknown,"(1400, 5)",,,,
+17,carla_seed3_00017,carla,3,carla_seed3,84.6000,84.6000,1,0,detected_lane_transition,unknown,"(1432, -1)",,,,
+18,carla_seed3_00018,carla,3,carla_seed3,84.7500,84.7500,1,0,detected_lane_transition,unknown,"(1400, 5)",,,,
+19,carla_seed3_00019,carla,3,carla_seed3,84.9500,84.9500,1,0,detected_lane_transition,unknown,"(40, 5)",,,,
+20,carla_seed3_00020,carla,3,carla_seed3,97.9500,97.9500,1,0,detected_lane_transition,unknown,"(1185, 5)",,,,
+21,carla_seed3_00021,carla,3,carla_seed3,101.9500,101.9500,1,0,detected_lane_transition,unknown,"(39, 5)",,,,
+22,carla_seed3_00022,carla,3,carla_seed3,111.9500,111.9500,1,0,detected_lane_transition,unknown,"(1092, 5)",,,,
+23,carla_seed3_00023,carla,3,carla_seed3,116.1500,116.1500,1,0,detected_lane_transition,unknown,"(38, 5)",,,,
+24,carla_seed3_00024,carla,3,carla_seed3,117.1500,117.1500,1,0,detected_lane_transition,unknown,"(38, 6)",,,,
+0,carla_seed3_summary,carla,3,carla_seed3,120.0500,120.0500,1,0,run_summary|completed=1|events=24|reason=duration_reached,,,,,,
+1,carla_seed4_00001,carla,4,carla_seed4,3.4000,3.4000,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed4_00002,carla,4,carla_seed4,5.7500,5.7500,1,0,detected_lane_transition,unknown,"(49, 6)",,,,
+3,carla_seed4_00003,carla,4,carla_seed4,9.8000,9.8000,1,0,detected_lane_transition,unknown,"(902, 6)",,,,
+4,carla_seed4_00004,carla,4,carla_seed4,12.5500,12.5500,1,0,detected_lane_transition,unknown,"(48, 6)",,,,
+5,carla_seed4_00005,carla,4,carla_seed4,18.2500,18.2500,1,0,detected_lane_transition,unknown,"(48, 5)",,,,
+6,carla_seed4_00006,carla,4,carla_seed4,19.6500,19.6500,1,0,detected_lane_transition,unknown,"(775, 5)",,,,
+7,carla_seed4_00007,carla,4,carla_seed4,23.3500,23.3500,1,0,detected_lane_transition,unknown,"(47, 5)",,,,
+8,carla_seed4_00008,carla,4,carla_seed4,31.7500,31.7500,1,0,detected_lane_transition,unknown,"(1073, 5)",,,,
+9,carla_seed4_00009,carla,4,carla_seed4,36.0000,36.0000,1,0,detected_lane_transition,unknown,"(46, 5)",,,,
+10,carla_seed4_00010,carla,4,carla_seed4,43.8500,43.8500,1,0,detected_lane_transition,unknown,"(144, 5)",,,,
+11,carla_seed4_00011,carla,4,carla_seed4,47.8500,47.8500,1,0,detected_lane_transition,unknown,"(45, 5)",,,,
+12,carla_seed4_00012,carla,4,carla_seed4,80.4500,80.4500,1,0,detected_lane_transition,unknown,"(6, 5)",,,,
+13,carla_seed4_00013,carla,4,carla_seed4,84.1500,84.1500,1,0,detected_lane_transition,unknown,"(41, 5)",,,,
+14,carla_seed4_00014,carla,4,carla_seed4,96.0500,96.0500,1,0,detected_lane_transition,unknown,"(41, 4)",,,,
+15,carla_seed4_00015,carla,4,carla_seed4,101.6500,101.6500,1,0,detected_lane_transition,unknown,"(1400, 4)",,,,
+16,carla_seed4_00016,carla,4,carla_seed4,107.0000,107.0000,1,0,detected_lane_transition,unknown,"(1421, -1)",,,,
+17,carla_seed4_00017,carla,4,carla_seed4,107.3000,107.3000,1,0,detected_lane_transition,unknown,"(1400, 4)",,,,
+18,carla_seed4_00018,carla,4,carla_seed4,107.5500,107.5500,1,0,detected_lane_transition,unknown,"(40, 4)",,,,
+19,carla_seed4_00019,carla,4,carla_seed4,118.9000,118.9000,1,0,detected_lane_transition,unknown,"(1185, 4)",,,,
+0,carla_seed4_summary,carla,4,carla_seed4,120.0500,120.0500,1,0,run_summary|completed=1|events=19|reason=duration_reached,,,,,,
+1,carla_seed5_00001,carla,5,carla_seed5,3.4000,3.4000,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed5_00002,carla,5,carla_seed5,4.8000,4.8000,1,0,detected_lane_transition,unknown,"(49, 6)",,,,
+3,carla_seed5_00003,carla,5,carla_seed5,7.5500,7.5500,1,0,detected_lane_transition,unknown,"(902, 6)",,,,
+4,carla_seed5_00004,carla,5,carla_seed5,9.6000,9.6000,1,0,detected_lane_transition,unknown,"(48, 6)",,,,
+5,carla_seed5_00005,carla,5,carla_seed5,13.8000,13.8000,1,0,detected_lane_transition,unknown,"(48, 5)",,,,
+6,carla_seed5_00006,carla,5,carla_seed5,15.0000,15.0000,1,0,detected_lane_transition,unknown,"(775, 5)",,,,
+7,carla_seed5_00007,carla,5,carla_seed5,18.8500,18.8500,1,0,detected_lane_transition,unknown,"(47, 5)",,,,
+8,carla_seed5_00008,carla,5,carla_seed5,28.7000,28.7000,1,0,detected_lane_transition,unknown,"(1073, 5)",,,,
+9,carla_seed5_00009,carla,5,carla_seed5,33.2500,33.2500,1,0,detected_lane_transition,unknown,"(46, 5)",,,,
+10,carla_seed5_00010,carla,5,carla_seed5,41.1000,41.1000,1,0,detected_lane_transition,unknown,"(144, 5)",,,,
+11,carla_seed5_00011,carla,5,carla_seed5,45.0500,45.0500,1,0,detected_lane_transition,unknown,"(45, 5)",,,,
+12,carla_seed5_00012,carla,5,carla_seed5,77.7500,77.7500,1,0,detected_lane_transition,unknown,"(6, 5)",,,,
+13,carla_seed5_00013,carla,5,carla_seed5,81.5000,81.5000,1,0,detected_lane_transition,unknown,"(41, 5)",,,,
+14,carla_seed5_00014,carla,5,carla_seed5,92.4000,92.4000,1,0,detected_lane_transition,unknown,"(41, 6)",,,,
+15,carla_seed5_00015,carla,5,carla_seed5,98.1500,98.1500,1,0,detected_lane_transition,unknown,"(1400, 6)",,,,
+16,carla_seed5_00016,carla,5,carla_seed5,103.7000,103.7000,1,0,detected_lane_transition,unknown,"(1442, -1)",,,,
+17,carla_seed5_00017,carla,5,carla_seed5,103.8500,103.8500,1,0,detected_lane_transition,unknown,"(1400, 6)",,,,
+18,carla_seed5_00018,carla,5,carla_seed5,104.0500,104.0500,1,0,detected_lane_transition,unknown,"(40, 6)",,,,
+19,carla_seed5_00019,carla,5,carla_seed5,113.5500,113.5500,1,0,detected_lane_transition,unknown,"(1185, 6)",,,,
+20,carla_seed5_00020,carla,5,carla_seed5,115.7500,115.7500,1,0,detected_lane_transition,unknown,"(1194, 2)",,,,
+21,carla_seed5_00021,carla,5,carla_seed5,115.9500,115.9500,1,0,detected_lane_transition,unknown,"(1194, 6)",,,,
+22,carla_seed5_00022,carla,5,carla_seed5,116.0500,116.0500,1,0,detected_lane_transition,unknown,"(39, 6)",,,,
+0,carla_seed5_summary,carla,5,carla_seed5,120.0500,120.0500,1,0,run_summary|completed=1|events=22|reason=duration_reached,,,,,,
+1,carla_seed6_00001,carla,6,carla_seed6,3.4000,3.4000,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed6_00002,carla,6,carla_seed6,5.0000,5.0000,1,0,detected_lane_transition,unknown,"(49, 6)",,,,
+3,carla_seed6_00003,carla,6,carla_seed6,9.1000,9.1000,1,0,detected_lane_transition,unknown,"(902, 6)",,,,
+4,carla_seed6_00004,carla,6,carla_seed6,11.1500,11.1500,1,0,detected_lane_transition,unknown,"(48, 6)",,,,
+5,carla_seed6_00005,carla,6,carla_seed6,15.5500,15.5500,1,0,detected_lane_transition,unknown,"(775, 6)",,,,
+6,carla_seed6_00006,carla,6,carla_seed6,18.9000,18.9000,1,0,detected_lane_transition,unknown,"(779, 6)",,,,
+7,carla_seed6_00007,carla,6,carla_seed6,19.0500,19.0500,1,0,detected_lane_transition,unknown,"(47, 6)",,,,
+8,carla_seed6_00008,carla,6,carla_seed6,27.8000,27.8000,1,0,detected_lane_transition,unknown,"(47, 5)",,,,
+9,carla_seed6_00009,carla,6,carla_seed6,29.7500,29.7500,1,0,detected_lane_transition,unknown,"(1073, 5)",,,,
+10,carla_seed6_00010,carla,6,carla_seed6,34.0000,34.0000,1,0,detected_lane_transition,unknown,"(46, 5)",,,,
+11,carla_seed6_00011,carla,6,carla_seed6,41.4500,41.4500,1,0,detected_lane_transition,unknown,"(144, 5)",,,,
+12,carla_seed6_00012,carla,6,carla_seed6,45.3000,45.3000,1,0,detected_lane_transition,unknown,"(45, 5)",,,,
+13,carla_seed6_00013,carla,6,carla_seed6,75.8000,75.8000,1,0,detected_lane_transition,unknown,"(6, 5)",,,,
+14,carla_seed6_00014,carla,6,carla_seed6,79.4500,79.4500,1,0,detected_lane_transition,unknown,"(41, 5)",,,,
+15,carla_seed6_00015,carla,6,carla_seed6,94.0500,94.0500,1,0,detected_lane_transition,unknown,"(41, 4)",,,,
+16,carla_seed6_00016,carla,6,carla_seed6,97.1500,97.1500,1,0,detected_lane_transition,unknown,"(1400, 4)",,,,
+17,carla_seed6_00017,carla,6,carla_seed6,108.5500,108.5500,1,0,detected_lane_transition,unknown,"(1421, -1)",,,,
+18,carla_seed6_00018,carla,6,carla_seed6,108.8500,108.8500,1,0,detected_lane_transition,unknown,"(1400, 4)",,,,
+19,carla_seed6_00019,carla,6,carla_seed6,109.0500,109.0500,1,0,detected_lane_transition,unknown,"(40, 4)",,,,
+20,carla_seed6_00020,carla,6,carla_seed6,118.5500,118.5500,1,0,detected_lane_transition,unknown,"(1185, 4)",,,,
+0,carla_seed6_summary,carla,6,carla_seed6,120.0500,120.0500,1,0,run_summary|completed=1|events=20|reason=duration_reached,,,,,,
+1,carla_seed7_00001,carla,7,carla_seed7,3.4000,3.4000,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed7_00002,carla,7,carla_seed7,4.8500,4.8500,1,0,detected_lane_transition,unknown,"(49, 6)",,,,
+3,carla_seed7_00003,carla,7,carla_seed7,7.6000,7.6000,1,0,detected_lane_transition,unknown,"(902, 6)",,,,
+4,carla_seed7_00004,carla,7,carla_seed7,9.6500,9.6500,1,0,detected_lane_transition,unknown,"(48, 6)",,,,
+5,carla_seed7_00005,carla,7,carla_seed7,14.4000,14.4000,1,0,detected_lane_transition,unknown,"(48, 5)",,,,
+6,carla_seed7_00006,carla,7,carla_seed7,15.7000,15.7000,1,0,detected_lane_transition,unknown,"(775, 5)",,,,
+7,carla_seed7_00007,carla,7,carla_seed7,18.9500,18.9500,1,0,detected_lane_transition,unknown,"(47, 5)",,,,
+8,carla_seed7_00008,carla,7,carla_seed7,28.8500,28.8500,1,0,detected_lane_transition,unknown,"(1073, 5)",,,,
+9,carla_seed7_00009,carla,7,carla_seed7,33.9500,33.9500,1,0,detected_lane_transition,unknown,"(46, 5)",,,,
+10,carla_seed7_00010,carla,7,carla_seed7,42.2500,42.2500,1,0,detected_lane_transition,unknown,"(144, 5)",,,,
+11,carla_seed7_00011,carla,7,carla_seed7,46.3500,46.3500,1,0,detected_lane_transition,unknown,"(45, 5)",,,,
+12,carla_seed7_00012,carla,7,carla_seed7,78.8000,78.8000,1,0,detected_lane_transition,unknown,"(6, 5)",,,,
+13,carla_seed7_00013,carla,7,carla_seed7,82.5500,82.5500,1,0,detected_lane_transition,unknown,"(41, 5)",,,,
+14,carla_seed7_00014,carla,7,carla_seed7,94.1000,94.1000,1,0,detected_lane_transition,unknown,"(41, 4)",,,,
+15,carla_seed7_00015,carla,7,carla_seed7,99.7000,99.7000,1,0,detected_lane_transition,unknown,"(1400, 4)",,,,
+16,carla_seed7_00016,carla,7,carla_seed7,105.1000,105.1000,1,0,detected_lane_transition,unknown,"(1421, -1)",,,,
+17,carla_seed7_00017,carla,7,carla_seed7,105.4000,105.4000,1,0,detected_lane_transition,unknown,"(1400, 4)",,,,
+18,carla_seed7_00018,carla,7,carla_seed7,105.6000,105.6000,1,0,detected_lane_transition,unknown,"(40, 4)",,,,
+0,carla_seed7_summary,carla,7,carla_seed7,120.0500,120.0500,1,0,run_summary|completed=1|events=18|reason=duration_reached,,,,,,
+1,carla_seed8_00001,carla,8,carla_seed8,3.4000,3.4000,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed8_00002,carla,8,carla_seed8,5.2000,5.2000,1,0,detected_lane_transition,unknown,"(49, 4)",,,,
+3,carla_seed8_00003,carla,8,carla_seed8,8.4500,8.4500,1,0,detected_lane_transition,unknown,"(902, 4)",,,,
+4,carla_seed8_00004,carla,8,carla_seed8,10.7500,10.7500,1,0,detected_lane_transition,unknown,"(48, 4)",,,,
+5,carla_seed8_00005,carla,8,carla_seed8,16.0500,16.0500,1,0,detected_lane_transition,unknown,"(48, 3)",,,,
+6,carla_seed8_00006,carla,8,carla_seed8,16.2500,16.2500,1,0,detected_lane_transition,unknown,"(775, 3)",,,,
+7,carla_seed8_00007,carla,8,carla_seed8,19.0500,19.0500,1,0,detected_lane_transition,unknown,"(47, 3)",,,,
+8,carla_seed8_00008,carla,8,carla_seed8,23.6500,23.6500,1,0,detected_lane_transition,unknown,"(1073, 3)",,,,
+9,carla_seed8_00009,carla,8,carla_seed8,26.5500,26.5500,1,0,detected_lane_transition,unknown,"(46, 3)",,,,
+10,carla_seed8_00010,carla,8,carla_seed8,32.1000,32.1000,1,0,detected_lane_transition,unknown,"(144, 3)",,,,
+11,carla_seed8_00011,carla,8,carla_seed8,34.8500,34.8500,1,0,detected_lane_transition,unknown,"(45, 3)",,,,
+12,carla_seed8_00012,carla,8,carla_seed8,56.4500,56.4500,1,0,detected_lane_transition,unknown,"(6, 3)",,,,
+13,carla_seed8_00013,carla,8,carla_seed8,59.2500,59.2500,1,0,detected_lane_transition,unknown,"(41, 3)",,,,
+14,carla_seed8_00014,carla,8,carla_seed8,69.8500,69.8500,1,0,detected_lane_transition,unknown,"(41, 4)",,,,
+15,carla_seed8_00015,carla,8,carla_seed8,75.1000,75.1000,1,0,detected_lane_transition,unknown,"(1400, 4)",,,,
+16,carla_seed8_00016,carla,8,carla_seed8,80.5000,80.5000,1,0,detected_lane_transition,unknown,"(1421, -1)",,,,
+17,carla_seed8_00017,carla,8,carla_seed8,80.8000,80.8000,1,0,detected_lane_transition,unknown,"(1400, 4)",,,,
+18,carla_seed8_00018,carla,8,carla_seed8,81.0000,81.0000,1,0,detected_lane_transition,unknown,"(40, 4)",,,,
+19,carla_seed8_00019,carla,8,carla_seed8,89.7500,89.7500,1,0,detected_lane_transition,unknown,"(40, 5)",,,,
+20,carla_seed8_00020,carla,8,carla_seed8,90.5000,90.5000,1,0,detected_lane_transition,unknown,"(1185, 5)",,,,
+21,carla_seed8_00021,carla,8,carla_seed8,93.0000,93.0000,1,0,detected_lane_transition,unknown,"(39, 5)",,,,
+22,carla_seed8_00022,carla,8,carla_seed8,100.0000,100.0000,1,0,detected_lane_transition,unknown,"(1092, 5)",,,,
+23,carla_seed8_00023,carla,8,carla_seed8,100.1000,100.1000,1,0,detected_lane_transition,unknown,"(1092, 4)",,,,
+24,carla_seed8_00024,carla,8,carla_seed8,102.9000,102.9000,1,0,detected_lane_transition,unknown,"(38, 4)",,,,
+25,carla_seed8_00025,carla,8,carla_seed8,116.1000,116.1000,1,0,detected_lane_transition,unknown,"(1601, 4)",,,,
+26,carla_seed8_00026,carla,8,carla_seed8,118.3000,118.3000,1,0,detected_lane_transition,unknown,"(37, 4)",,,,
+27,carla_seed8_00027,carla,8,carla_seed8,119.8500,119.8500,1,0,detected_lane_transition,unknown,"(761, 4)",,,,
+0,carla_seed8_summary,carla,8,carla_seed8,120.0500,120.0500,1,0,run_summary|completed=1|events=27|reason=duration_reached,,,,,,
+1,carla_seed9_00001,carla,9,carla_seed9,3.4000,3.4000,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed9_00002,carla,9,carla_seed9,4.8000,4.8000,1,0,detected_lane_transition,unknown,"(49, 4)",,,,
+3,carla_seed9_00003,carla,9,carla_seed9,7.5500,7.5500,1,0,detected_lane_transition,unknown,"(902, 4)",,,,
+4,carla_seed9_00004,carla,9,carla_seed9,9.6000,9.6000,1,0,detected_lane_transition,unknown,"(48, 4)",,,,
+5,carla_seed9_00005,carla,9,carla_seed9,12.7500,12.7500,1,0,detected_lane_transition,unknown,"(775, 4)",,,,
+6,carla_seed9_00006,carla,9,carla_seed9,15.1500,15.1500,1,0,detected_lane_transition,unknown,"(47, 4)",,,,
+7,carla_seed9_00007,carla,9,carla_seed9,22.0000,22.0000,1,0,detected_lane_transition,unknown,"(1073, 4)",,,,
+8,carla_seed9_00008,carla,9,carla_seed9,28.7500,28.7500,1,0,detected_lane_transition,unknown,"(46, 4)",,,,
+9,carla_seed9_00009,carla,9,carla_seed9,37.0500,37.0500,1,0,detected_lane_transition,unknown,"(144, 4)",,,,
+10,carla_seed9_00010,carla,9,carla_seed9,40.6500,40.6500,1,0,detected_lane_transition,unknown,"(45, 4)",,,,
+11,carla_seed9_00011,carla,9,carla_seed9,68.8000,68.8000,1,0,detected_lane_transition,unknown,"(6, 4)",,,,
+12,carla_seed9_00012,carla,9,carla_seed9,72.4500,72.4500,1,0,detected_lane_transition,unknown,"(41, 4)",,,,
+13,carla_seed9_00013,carla,9,carla_seed9,85.1000,85.1000,1,0,detected_lane_transition,unknown,"(41, 5)",,,,
+14,carla_seed9_00014,carla,9,carla_seed9,89.5000,89.5000,1,0,detected_lane_transition,unknown,"(1400, 5)",,,,
+15,carla_seed9_00015,carla,9,carla_seed9,96.8000,96.8000,1,0,detected_lane_transition,unknown,"(40, 5)",,,,
+16,carla_seed9_00016,carla,9,carla_seed9,109.8500,109.8500,1,0,detected_lane_transition,unknown,"(1185, 5)",,,,
+17,carla_seed9_00017,carla,9,carla_seed9,113.7500,113.7500,1,0,detected_lane_transition,unknown,"(39, 5)",,,,
+0,carla_seed9_summary,carla,9,carla_seed9,120.0500,120.0500,1,0,run_summary|completed=1|events=17|reason=duration_reached,,,,,,
+1,carla_seed10_00001,carla,10,carla_seed10,3.4000,3.4000,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed10_00002,carla,10,carla_seed10,4.8500,4.8500,1,0,detected_lane_transition,unknown,"(49, 6)",,,,
+3,carla_seed10_00003,carla,10,carla_seed10,7.6000,7.6000,1,0,detected_lane_transition,unknown,"(902, 6)",,,,
+4,carla_seed10_00004,carla,10,carla_seed10,9.7500,9.7500,1,0,detected_lane_transition,unknown,"(48, 6)",,,,
+5,carla_seed10_00005,carla,10,carla_seed10,14.1000,14.1000,1,0,detected_lane_transition,unknown,"(48, 5)",,,,
+6,carla_seed10_00006,carla,10,carla_seed10,20.8000,20.8000,1,0,detected_lane_transition,unknown,"(775, 5)",,,,
+7,carla_seed10_00007,carla,10,carla_seed10,21.1000,21.1000,1,0,detected_lane_transition,unknown,"(775, 4)",,,,
+8,carla_seed10_00008,carla,10,carla_seed10,24.2000,24.2000,1,0,detected_lane_transition,unknown,"(47, 4)",,,,
+9,carla_seed10_00009,carla,10,carla_seed10,29.4500,29.4500,1,0,detected_lane_transition,unknown,"(1073, 4)",,,,
+10,carla_seed10_00010,carla,10,carla_seed10,33.1000,33.1000,1,0,detected_lane_transition,unknown,"(46, 4)",,,,
+11,carla_seed10_00011,carla,10,carla_seed10,39.6500,39.6500,1,0,detected_lane_transition,unknown,"(144, 4)",,,,
+12,carla_seed10_00012,carla,10,carla_seed10,42.9500,42.9500,1,0,detected_lane_transition,unknown,"(45, 4)",,,,
+13,carla_seed10_00013,carla,10,carla_seed10,70.7500,70.7500,1,0,detected_lane_transition,unknown,"(6, 4)",,,,
+14,carla_seed10_00014,carla,10,carla_seed10,74.4500,74.4500,1,0,detected_lane_transition,unknown,"(41, 4)",,,,
+15,carla_seed10_00015,carla,10,carla_seed10,88.5000,88.5000,1,0,detected_lane_transition,unknown,"(41, 3)",,,,
+16,carla_seed10_00016,carla,10,carla_seed10,91.1500,91.1500,1,0,detected_lane_transition,unknown,"(1400, 3)",,,,
+17,carla_seed10_00017,carla,10,carla_seed10,97.8500,97.8500,1,0,detected_lane_transition,unknown,"(40, 3)",,,,
+18,carla_seed10_00018,carla,10,carla_seed10,109.5000,109.5000,1,0,detected_lane_transition,unknown,"(1185, 3)",,,,
+19,carla_seed10_00019,carla,10,carla_seed10,112.5500,112.5500,1,0,detected_lane_transition,unknown,"(39, 3)",,,,
+0,carla_seed10_summary,carla,10,carla_seed10,120.0500,120.0500,1,0,run_summary|completed=1|events=19|reason=duration_reached,,,,,,
+1,carla_seed11_00001,carla,11,carla_seed11,3.4000,3.4000,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed11_00002,carla,11,carla_seed11,4.8000,4.8000,1,0,detected_lane_transition,unknown,"(49, 6)",,,,
+3,carla_seed11_00003,carla,11,carla_seed11,7.5500,7.5500,1,0,detected_lane_transition,unknown,"(902, 6)",,,,
+4,carla_seed11_00004,carla,11,carla_seed11,9.6000,9.6000,1,0,detected_lane_transition,unknown,"(48, 6)",,,,
+5,carla_seed11_00005,carla,11,carla_seed11,14.6000,14.6000,1,0,detected_lane_transition,unknown,"(48, 5)",,,,
+6,carla_seed11_00006,carla,11,carla_seed11,15.0000,15.0000,1,0,detected_lane_transition,unknown,"(775, 5)",,,,
+7,carla_seed11_00007,carla,11,carla_seed11,19.0500,19.0500,1,0,detected_lane_transition,unknown,"(47, 5)",,,,
+8,carla_seed11_00008,carla,11,carla_seed11,25.2000,25.2000,1,0,detected_lane_transition,unknown,"(1073, 5)",,,,
+9,carla_seed11_00009,carla,11,carla_seed11,29.2500,29.2500,1,0,detected_lane_transition,unknown,"(46, 5)",,,,
+10,carla_seed11_00010,carla,11,carla_seed11,36.7000,36.7000,1,0,detected_lane_transition,unknown,"(144, 5)",,,,
+11,carla_seed11_00011,carla,11,carla_seed11,40.5000,40.5000,1,0,detected_lane_transition,unknown,"(45, 5)",,,,
+12,carla_seed11_00012,carla,11,carla_seed11,71.5500,71.5500,1,0,detected_lane_transition,unknown,"(6, 5)",,,,
+13,carla_seed11_00013,carla,11,carla_seed11,75.4000,75.4000,1,0,detected_lane_transition,unknown,"(41, 5)",,,,
+14,carla_seed11_00014,carla,11,carla_seed11,93.1500,93.1500,1,0,detected_lane_transition,unknown,"(1400, 5)",,,,
+15,carla_seed11_00015,carla,11,carla_seed11,100.4500,100.4500,1,0,detected_lane_transition,unknown,"(40, 5)",,,,
+16,carla_seed11_00016,carla,11,carla_seed11,113.7000,113.7000,1,0,detected_lane_transition,unknown,"(1185, 5)",,,,
+17,carla_seed11_00017,carla,11,carla_seed11,117.6000,117.6000,1,0,detected_lane_transition,unknown,"(39, 5)",,,,
+0,carla_seed11_summary,carla,11,carla_seed11,120.0500,120.0500,1,0,run_summary|completed=1|events=17|reason=duration_reached,,,,,,
+1,carla_seed12_00001,carla,12,carla_seed12,3.4000,3.4000,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed12_00002,carla,12,carla_seed12,4.8000,4.8000,1,0,detected_lane_transition,unknown,"(49, 4)",,,,
+3,carla_seed12_00003,carla,12,carla_seed12,7.5500,7.5500,1,0,detected_lane_transition,unknown,"(902, 4)",,,,
+4,carla_seed12_00004,carla,12,carla_seed12,9.6500,9.6500,1,0,detected_lane_transition,unknown,"(48, 4)",,,,
+5,carla_seed12_00005,carla,12,carla_seed12,15.5000,15.5000,1,0,detected_lane_transition,unknown,"(48, 3)",,,,
+6,carla_seed12_00006,carla,12,carla_seed12,15.7500,15.7500,1,0,detected_lane_transition,unknown,"(775, 3)",,,,
+7,carla_seed12_00007,carla,12,carla_seed12,18.7500,18.7500,1,0,detected_lane_transition,unknown,"(47, 3)",,,,
+8,carla_seed12_00008,carla,12,carla_seed12,23.5500,23.5500,1,0,detected_lane_transition,unknown,"(1073, 3)",,,,
+9,carla_seed12_00009,carla,12,carla_seed12,26.5000,26.5000,1,0,detected_lane_transition,unknown,"(46, 3)",,,,
+10,carla_seed12_00010,carla,12,carla_seed12,32.1000,32.1000,1,0,detected_lane_transition,unknown,"(144, 3)",,,,
+11,carla_seed12_00011,carla,12,carla_seed12,35.0000,35.0000,1,0,detected_lane_transition,unknown,"(45, 3)",,,,
+12,carla_seed12_00012,carla,12,carla_seed12,59.5000,59.5000,1,0,detected_lane_transition,unknown,"(6, 3)",,,,
+13,carla_seed12_00013,carla,12,carla_seed12,62.7000,62.7000,1,0,detected_lane_transition,unknown,"(41, 3)",,,,
+14,carla_seed12_00014,carla,12,carla_seed12,79.9500,79.9500,1,0,detected_lane_transition,unknown,"(1400, 3)",,,,
+15,carla_seed12_00015,carla,12,carla_seed12,86.6000,86.6000,1,0,detected_lane_transition,unknown,"(40, 3)",,,,
+16,carla_seed12_00016,carla,12,carla_seed12,98.5500,98.5500,1,0,detected_lane_transition,unknown,"(1185, 3)",,,,
+17,carla_seed12_00017,carla,12,carla_seed12,101.6000,101.6000,1,0,detected_lane_transition,unknown,"(39, 3)",,,,
+18,carla_seed12_00018,carla,12,carla_seed12,108.7500,108.7500,1,0,detected_lane_transition,unknown,"(1092, 3)",,,,
+19,carla_seed12_00019,carla,12,carla_seed12,112.3000,112.3000,1,0,detected_lane_transition,unknown,"(38, 3)",,,,
+0,carla_seed12_summary,carla,12,carla_seed12,120.0500,120.0500,1,0,run_summary|completed=1|events=19|reason=duration_reached,,,,,,
+1,carla_seed13_00001,carla,13,carla_seed13,3.4000,3.4000,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed13_00002,carla,13,carla_seed13,4.8000,4.8000,1,0,detected_lane_transition,unknown,"(49, 4)",,,,
+3,carla_seed13_00003,carla,13,carla_seed13,7.5500,7.5500,1,0,detected_lane_transition,unknown,"(902, 4)",,,,
+4,carla_seed13_00004,carla,13,carla_seed13,9.6000,9.6000,1,0,detected_lane_transition,unknown,"(48, 4)",,,,
+5,carla_seed13_00005,carla,13,carla_seed13,13.4000,13.4000,1,0,detected_lane_transition,unknown,"(48, 3)",,,,
+6,carla_seed13_00006,carla,13,carla_seed13,14.4000,14.4000,1,0,detected_lane_transition,unknown,"(775, 3)",,,,
+7,carla_seed13_00007,carla,13,carla_seed13,16.8000,16.8000,1,0,detected_lane_transition,unknown,"(47, 3)",,,,
+8,carla_seed13_00008,carla,13,carla_seed13,20.8000,20.8000,1,0,detected_lane_transition,unknown,"(1073, 3)",,,,
+9,carla_seed13_00009,carla,13,carla_seed13,23.4500,23.4500,1,0,detected_lane_transition,unknown,"(46, 3)",,,,
+10,carla_seed13_00010,carla,13,carla_seed13,28.3000,28.3000,1,0,detected_lane_transition,unknown,"(144, 3)",,,,
+11,carla_seed13_00011,carla,13,carla_seed13,30.8500,30.8500,1,0,detected_lane_transition,unknown,"(45, 3)",,,,
+12,carla_seed13_00012,carla,13,carla_seed13,52.2500,52.2500,1,0,detected_lane_transition,unknown,"(6, 3)",,,,
+13,carla_seed13_00013,carla,13,carla_seed13,55.0000,55.0000,1,0,detected_lane_transition,unknown,"(41, 3)",,,,
+14,carla_seed13_00014,carla,13,carla_seed13,68.9000,68.9000,1,0,detected_lane_transition,unknown,"(41, 4)",,,,
+15,carla_seed13_00015,carla,13,carla_seed13,71.1000,71.1000,1,0,detected_lane_transition,unknown,"(1400, 4)",,,,
+16,carla_seed13_00016,carla,13,carla_seed13,77.1500,77.1500,1,0,detected_lane_transition,unknown,"(1421, -1)",,,,
+17,carla_seed13_00017,carla,13,carla_seed13,77.5000,77.5000,1,0,detected_lane_transition,unknown,"(1400, 4)",,,,
+18,carla_seed13_00018,carla,13,carla_seed13,77.7000,77.7000,1,0,detected_lane_transition,unknown,"(40, 4)",,,,
+19,carla_seed13_00019,carla,13,carla_seed13,89.5000,89.5000,1,0,detected_lane_transition,unknown,"(1185, 4)",,,,
+20,carla_seed13_00020,carla,13,carla_seed13,92.9000,92.9000,1,0,detected_lane_transition,unknown,"(39, 4)",,,,
+21,carla_seed13_00021,carla,13,carla_seed13,101.5000,101.5000,1,0,detected_lane_transition,unknown,"(1092, 4)",,,,
+22,carla_seed13_00022,carla,13,carla_seed13,105.5000,105.5000,1,0,detected_lane_transition,unknown,"(38, 4)",,,,
+0,carla_seed13_summary,carla,13,carla_seed13,120.0500,120.0500,1,0,run_summary|completed=1|events=22|reason=duration_reached,,,,,,
+1,carla_seed14_00001,carla,14,carla_seed14,3.4000,3.4000,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed14_00002,carla,14,carla_seed14,4.9500,4.9500,1,0,detected_lane_transition,unknown,"(49, 6)",,,,
+3,carla_seed14_00003,carla,14,carla_seed14,9.0500,9.0500,1,0,detected_lane_transition,unknown,"(902, 6)",,,,
+4,carla_seed14_00004,carla,14,carla_seed14,11.2000,11.2000,1,0,detected_lane_transition,unknown,"(48, 6)",,,,
+5,carla_seed14_00005,carla,14,carla_seed14,15.4000,15.4000,1,0,detected_lane_transition,unknown,"(775, 6)",,,,
+6,carla_seed14_00006,carla,14,carla_seed14,18.5500,18.5500,1,0,detected_lane_transition,unknown,"(779, 2)",,,,
+7,carla_seed14_00007,carla,14,carla_seed14,18.6000,18.6000,1,0,detected_lane_transition,unknown,"(775, 6)",,,,
+8,carla_seed14_00008,carla,14,carla_seed14,18.6500,18.6500,1,0,detected_lane_transition,unknown,"(779, 6)",,,,
+9,carla_seed14_00009,carla,14,carla_seed14,18.8000,18.8000,1,0,detected_lane_transition,unknown,"(47, 6)",,,,
+10,carla_seed14_00010,carla,14,carla_seed14,26.5000,26.5000,1,0,detected_lane_transition,unknown,"(1073, 6)",,,,
+11,carla_seed14_00011,carla,14,carla_seed14,26.5500,26.5500,1,0,detected_lane_transition,unknown,"(1076, 6)",,,,
+12,carla_seed14_00012,carla,14,carla_seed14,26.7000,26.7000,1,0,detected_lane_transition,unknown,"(1073, 6)",,,,
+13,carla_seed14_00013,carla,14,carla_seed14,32.6000,32.6000,1,0,detected_lane_transition,unknown,"(46, 6)",,,,
+14,carla_seed14_00014,carla,14,carla_seed14,41.3500,41.3500,1,0,detected_lane_transition,unknown,"(144, 6)",,,,
+15,carla_seed14_00015,carla,14,carla_seed14,45.6000,45.6000,1,0,detected_lane_transition,unknown,"(45, 6)",,,,
+16,carla_seed14_00016,carla,14,carla_seed14,80.4000,80.4000,1,0,detected_lane_transition,unknown,"(6, 6)",,,,
+17,carla_seed14_00017,carla,14,carla_seed14,84.5000,84.5000,1,0,detected_lane_transition,unknown,"(41, 6)",,,,
+18,carla_seed14_00018,carla,14,carla_seed14,90.1000,90.1000,1,0,detected_lane_transition,unknown,"(41, 5)",,,,
+19,carla_seed14_00019,carla,14,carla_seed14,99.0000,99.0000,1,0,detected_lane_transition,unknown,"(41, 6)",,,,
+20,carla_seed14_00020,carla,14,carla_seed14,101.2500,101.2500,1,0,detected_lane_transition,unknown,"(1400, 6)",,,,
+21,carla_seed14_00021,carla,14,carla_seed14,106.7500,106.7500,1,0,detected_lane_transition,unknown,"(1442, -1)",,,,
+22,carla_seed14_00022,carla,14,carla_seed14,106.9000,106.9000,1,0,detected_lane_transition,unknown,"(1400, 6)",,,,
+23,carla_seed14_00023,carla,14,carla_seed14,107.1500,107.1500,1,0,detected_lane_transition,unknown,"(40, 6)",,,,
+24,carla_seed14_00024,carla,14,carla_seed14,116.6000,116.6000,1,0,detected_lane_transition,unknown,"(1185, 6)",,,,
+25,carla_seed14_00025,carla,14,carla_seed14,118.8000,118.8000,1,0,detected_lane_transition,unknown,"(1194, 2)",,,,
+26,carla_seed14_00026,carla,14,carla_seed14,119.0000,119.0000,1,0,detected_lane_transition,unknown,"(1194, 6)",,,,
+27,carla_seed14_00027,carla,14,carla_seed14,119.1000,119.1000,1,0,detected_lane_transition,unknown,"(39, 6)",,,,
+0,carla_seed14_summary,carla,14,carla_seed14,120.0500,120.0500,1,0,run_summary|completed=1|events=27|reason=duration_reached,,,,,,
+1,carla_seed15_00001,carla,15,carla_seed15,3.4000,3.4000,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed15_00002,carla,15,carla_seed15,5.0500,5.0500,1,0,detected_lane_transition,unknown,"(49, 4)",,,,
+3,carla_seed15_00003,carla,15,carla_seed15,8.1000,8.1000,1,0,detected_lane_transition,unknown,"(902, 4)",,,,
+4,carla_seed15_00004,carla,15,carla_seed15,10.1500,10.1500,1,0,detected_lane_transition,unknown,"(48, 4)",,,,
+5,carla_seed15_00005,carla,15,carla_seed15,15.1500,15.1500,1,0,detected_lane_transition,unknown,"(775, 4)",,,,
+6,carla_seed15_00006,carla,15,carla_seed15,18.1000,18.1000,1,0,detected_lane_transition,unknown,"(47, 4)",,,,
+7,carla_seed15_00007,carla,15,carla_seed15,23.3500,23.3500,1,0,detected_lane_transition,unknown,"(1073, 4)",,,,
+8,carla_seed15_00008,carla,15,carla_seed15,26.9000,26.9000,1,0,detected_lane_transition,unknown,"(46, 4)",,,,
+9,carla_seed15_00009,carla,15,carla_seed15,33.5000,33.5000,1,0,detected_lane_transition,unknown,"(144, 4)",,,,
+10,carla_seed15_00010,carla,15,carla_seed15,36.8500,36.8500,1,0,detected_lane_transition,unknown,"(45, 4)",,,,
+11,carla_seed15_00011,carla,15,carla_seed15,65.0000,65.0000,1,0,detected_lane_transition,unknown,"(6, 4)",,,,
+12,carla_seed15_00012,carla,15,carla_seed15,68.6500,68.6500,1,0,detected_lane_transition,unknown,"(41, 4)",,,,
+13,carla_seed15_00013,carla,15,carla_seed15,84.3500,84.3500,1,0,detected_lane_transition,unknown,"(41, 5)",,,,
+14,carla_seed15_00014,carla,15,carla_seed15,85.2500,85.2500,1,0,detected_lane_transition,unknown,"(1400, 5)",,,,
+15,carla_seed15_00015,carla,15,carla_seed15,91.1500,91.1500,1,0,detected_lane_transition,unknown,"(40, 5)",,,,
+16,carla_seed15_00016,carla,15,carla_seed15,100.6000,100.6000,1,0,detected_lane_transition,unknown,"(1185, 5)",,,,
+17,carla_seed15_00017,carla,15,carla_seed15,103.1000,103.1000,1,0,detected_lane_transition,unknown,"(39, 5)",,,,
+18,carla_seed15_00018,carla,15,carla_seed15,110.1000,110.1000,1,0,detected_lane_transition,unknown,"(1092, 5)",,,,
+19,carla_seed15_00019,carla,15,carla_seed15,112.9500,112.9500,1,0,detected_lane_transition,unknown,"(38, 5)",,,,
+0,carla_seed15_summary,carla,15,carla_seed15,120.0500,120.0500,1,0,run_summary|completed=1|events=19|reason=duration_reached,,,,,,
+1,carla_seed16_00001,carla,16,carla_seed16,3.4000,3.4000,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed16_00002,carla,16,carla_seed16,5.0000,5.0000,1,0,detected_lane_transition,unknown,"(49, 6)",,,,
+3,carla_seed16_00003,carla,16,carla_seed16,9.4000,9.4000,1,0,detected_lane_transition,unknown,"(902, 6)",,,,
+4,carla_seed16_00004,carla,16,carla_seed16,13.3500,13.3500,1,0,detected_lane_transition,unknown,"(48, 6)",,,,
+5,carla_seed16_00005,carla,16,carla_seed16,15.0000,15.0000,1,0,detected_lane_transition,unknown,"(48, 5)",,,,
+6,carla_seed16_00006,carla,16,carla_seed16,20.4500,20.4500,1,0,detected_lane_transition,unknown,"(775, 5)",,,,
+7,carla_seed16_00007,carla,16,carla_seed16,25.8000,25.8000,1,0,detected_lane_transition,unknown,"(47, 5)",,,,
+8,carla_seed16_00008,carla,16,carla_seed16,33.3500,33.3500,1,0,detected_lane_transition,unknown,"(1073, 5)",,,,
+9,carla_seed16_00009,carla,16,carla_seed16,37.5500,37.5500,1,0,detected_lane_transition,unknown,"(46, 5)",,,,
+10,carla_seed16_00010,carla,16,carla_seed16,45.3500,45.3500,1,0,detected_lane_transition,unknown,"(144, 5)",,,,
+11,carla_seed16_00011,carla,16,carla_seed16,49.3500,49.3500,1,0,detected_lane_transition,unknown,"(45, 5)",,,,
+12,carla_seed16_00012,carla,16,carla_seed16,81.5000,81.5000,1,0,detected_lane_transition,unknown,"(6, 5)",,,,
+13,carla_seed16_00013,carla,16,carla_seed16,85.2500,85.2500,1,0,detected_lane_transition,unknown,"(41, 5)",,,,
+14,carla_seed16_00014,carla,16,carla_seed16,97.1500,97.1500,1,0,detected_lane_transition,unknown,"(41, 4)",,,,
+15,carla_seed16_00015,carla,16,carla_seed16,104.9000,104.9000,1,0,detected_lane_transition,unknown,"(1400, 4)",,,,
+16,carla_seed16_00016,carla,16,carla_seed16,109.7500,109.7500,1,0,detected_lane_transition,unknown,"(1442, -1)",,,,
+17,carla_seed16_00017,carla,16,carla_seed16,109.8000,109.8000,1,0,detected_lane_transition,unknown,"(1400, 4)",,,,
+18,carla_seed16_00018,carla,16,carla_seed16,111.3000,111.3000,1,0,detected_lane_transition,unknown,"(1421, -1)",,,,
+19,carla_seed16_00019,carla,16,carla_seed16,111.5000,111.5000,1,0,detected_lane_transition,unknown,"(1400, 4)",,,,
+20,carla_seed16_00020,carla,16,carla_seed16,111.8000,111.8000,1,0,detected_lane_transition,unknown,"(40, 4)",,,,
+0,carla_seed16_summary,carla,16,carla_seed16,120.0500,120.0500,1,0,run_summary|completed=1|events=20|reason=duration_reached,,,,,,
+1,carla_seed17_00001,carla,17,carla_seed17,3.4000,3.4000,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed17_00002,carla,17,carla_seed17,4.8000,4.8000,1,0,detected_lane_transition,unknown,"(49, 4)",,,,
+3,carla_seed17_00003,carla,17,carla_seed17,7.5500,7.5500,1,0,detected_lane_transition,unknown,"(902, 4)",,,,
+4,carla_seed17_00004,carla,17,carla_seed17,9.6000,9.6000,1,0,detected_lane_transition,unknown,"(48, 4)",,,,
+5,carla_seed17_00005,carla,17,carla_seed17,16.8000,16.8000,1,0,detected_lane_transition,unknown,"(775, 4)",,,,
+6,carla_seed17_00006,carla,17,carla_seed17,17.2500,17.2500,1,0,detected_lane_transition,unknown,"(775, 5)",,,,
+7,carla_seed17_00007,carla,17,carla_seed17,23.4000,23.4000,1,0,detected_lane_transition,unknown,"(47, 5)",,,,
+8,carla_seed17_00008,carla,17,carla_seed17,33.2000,33.2000,1,0,detected_lane_transition,unknown,"(1073, 5)",,,,
+9,carla_seed17_00009,carla,17,carla_seed17,39.2000,39.2000,1,0,detected_lane_transition,unknown,"(46, 5)",,,,
+10,carla_seed17_00010,carla,17,carla_seed17,49.5000,49.5000,1,0,detected_lane_transition,unknown,"(144, 5)",,,,
+11,carla_seed17_00011,carla,17,carla_seed17,53.8500,53.8500,1,0,detected_lane_transition,unknown,"(45, 5)",,,,
+12,carla_seed17_00012,carla,17,carla_seed17,83.9000,83.9000,1,0,detected_lane_transition,unknown,"(6, 5)",,,,
+13,carla_seed17_00013,carla,17,carla_seed17,87.3000,87.3000,1,0,detected_lane_transition,unknown,"(41, 5)",,,,
+14,carla_seed17_00014,carla,17,carla_seed17,99.3000,99.3000,1,0,detected_lane_transition,unknown,"(41, 6)",,,,
+15,carla_seed17_00015,carla,17,carla_seed17,104.2500,104.2500,1,0,detected_lane_transition,unknown,"(1400, 6)",,,,
+16,carla_seed17_00016,carla,17,carla_seed17,110.2000,110.2000,1,0,detected_lane_transition,unknown,"(40, 6)",,,,
+17,carla_seed17_00017,carla,17,carla_seed17,119.6500,119.6500,1,0,detected_lane_transition,unknown,"(1185, 6)",,,,
+0,carla_seed17_summary,carla,17,carla_seed17,120.0500,120.0500,1,0,run_summary|completed=1|events=17|reason=duration_reached,,,,,,
+1,carla_seed18_00001,carla,18,carla_seed18,3.4000,3.4000,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed18_00002,carla,18,carla_seed18,4.8500,4.8500,1,0,detected_lane_transition,unknown,"(49, 6)",,,,
+3,carla_seed18_00003,carla,18,carla_seed18,8.9500,8.9500,1,0,detected_lane_transition,unknown,"(902, 6)",,,,
+4,carla_seed18_00004,carla,18,carla_seed18,11.1000,11.1000,1,0,detected_lane_transition,unknown,"(48, 6)",,,,
+5,carla_seed18_00005,carla,18,carla_seed18,15.3000,15.3000,1,0,detected_lane_transition,unknown,"(775, 6)",,,,
+6,carla_seed18_00006,carla,18,carla_seed18,18.6000,18.6000,1,0,detected_lane_transition,unknown,"(779, 6)",,,,
+7,carla_seed18_00007,carla,18,carla_seed18,18.7500,18.7500,1,0,detected_lane_transition,unknown,"(47, 6)",,,,
+8,carla_seed18_00008,carla,18,carla_seed18,26.9000,26.9000,1,0,detected_lane_transition,unknown,"(1073, 6)",,,,
+9,carla_seed18_00009,carla,18,carla_seed18,33.4000,33.4000,1,0,detected_lane_transition,unknown,"(46, 6)",,,,
+10,carla_seed18_00010,carla,18,carla_seed18,40.9000,40.9000,1,0,detected_lane_transition,unknown,"(144, 6)",,,,
+11,carla_seed18_00011,carla,18,carla_seed18,44.9000,44.9000,1,0,detected_lane_transition,unknown,"(45, 6)",,,,
+12,carla_seed18_00012,carla,18,carla_seed18,80.1000,80.1000,1,0,detected_lane_transition,unknown,"(6, 6)",,,,
+13,carla_seed18_00013,carla,18,carla_seed18,84.3000,84.3000,1,0,detected_lane_transition,unknown,"(41, 6)",,,,
+14,carla_seed18_00014,carla,18,carla_seed18,99.8000,99.8000,1,0,detected_lane_transition,unknown,"(41, 5)",,,,
+15,carla_seed18_00015,carla,18,carla_seed18,107.3500,107.3500,1,0,detected_lane_transition,unknown,"(41, 4)",,,,
+16,carla_seed18_00016,carla,18,carla_seed18,108.7500,108.7500,1,0,detected_lane_transition,unknown,"(1400, 4)",,,,
+17,carla_seed18_00017,carla,18,carla_seed18,114.8000,114.8000,1,0,detected_lane_transition,unknown,"(1421, -1)",,,,
+18,carla_seed18_00018,carla,18,carla_seed18,115.1000,115.1000,1,0,detected_lane_transition,unknown,"(1400, 4)",,,,
+19,carla_seed18_00019,carla,18,carla_seed18,115.3500,115.3500,1,0,detected_lane_transition,unknown,"(40, 4)",,,,
+0,carla_seed18_summary,carla,18,carla_seed18,120.0500,120.0500,1,0,run_summary|completed=1|events=19|reason=duration_reached,,,,,,
+1,carla_seed19_00001,carla,19,carla_seed19,3.4000,3.4000,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed19_00002,carla,19,carla_seed19,4.8500,4.8500,1,0,detected_lane_transition,unknown,"(49, 6)",,,,
+3,carla_seed19_00003,carla,19,carla_seed19,8.6500,8.6500,1,0,detected_lane_transition,unknown,"(902, 6)",,,,
+4,carla_seed19_00004,carla,19,carla_seed19,10.7000,10.7000,1,0,detected_lane_transition,unknown,"(48, 6)",,,,
+5,carla_seed19_00005,carla,19,carla_seed19,14.2000,14.2000,1,0,detected_lane_transition,unknown,"(48, 5)",,,,
+6,carla_seed19_00006,carla,19,carla_seed19,16.3000,16.3000,1,0,detected_lane_transition,unknown,"(775, 5)",,,,
+7,carla_seed19_00007,carla,19,carla_seed19,18.7500,18.7500,1,0,detected_lane_transition,unknown,"(47, 5)",,,,
+8,carla_seed19_00008,carla,19,carla_seed19,24.1500,24.1500,1,0,detected_lane_transition,unknown,"(1073, 5)",,,,
+9,carla_seed19_00009,carla,19,carla_seed19,28.1000,28.1000,1,0,detected_lane_transition,unknown,"(46, 5)",,,,
+10,carla_seed19_00010,carla,19,carla_seed19,34.8500,34.8500,1,0,detected_lane_transition,unknown,"(144, 5)",,,,
+11,carla_seed19_00011,carla,19,carla_seed19,38.1500,38.1500,1,0,detected_lane_transition,unknown,"(45, 5)",,,,
+12,carla_seed19_00012,carla,19,carla_seed19,66.9500,66.9500,1,0,detected_lane_transition,unknown,"(6, 5)",,,,
+13,carla_seed19_00013,carla,19,carla_seed19,70.5500,70.5500,1,0,detected_lane_transition,unknown,"(41, 5)",,,,
+14,carla_seed19_00014,carla,19,carla_seed19,80.3500,80.3500,1,0,detected_lane_transition,unknown,"(41, 6)",,,,
+15,carla_seed19_00015,carla,19,carla_seed19,86.5000,86.5000,1,0,detected_lane_transition,unknown,"(1400, 6)",,,,
+16,carla_seed19_00016,carla,19,carla_seed19,92.1000,92.1000,1,0,detected_lane_transition,unknown,"(1442, -1)",,,,
+17,carla_seed19_00017,carla,19,carla_seed19,92.2500,92.2500,1,0,detected_lane_transition,unknown,"(1400, 6)",,,,
+18,carla_seed19_00018,carla,19,carla_seed19,92.4500,92.4500,1,0,detected_lane_transition,unknown,"(40, 6)",,,,
+19,carla_seed19_00019,carla,19,carla_seed19,102.9500,102.9500,1,0,detected_lane_transition,unknown,"(1185, 6)",,,,
+20,carla_seed19_00020,carla,19,carla_seed19,111.8000,111.8000,1,0,detected_lane_transition,unknown,"(1194, 2)",,,,
+21,carla_seed19_00021,carla,19,carla_seed19,112.2500,112.2500,1,0,detected_lane_transition,unknown,"(1194, 6)",,,,
+22,carla_seed19_00022,carla,19,carla_seed19,112.5500,112.5500,1,0,detected_lane_transition,unknown,"(39, 6)",,,,
+23,carla_seed19_00023,carla,19,carla_seed19,113.8500,113.8500,1,0,detected_lane_transition,unknown,"(39, 5)",,,,
+0,carla_seed19_summary,carla,19,carla_seed19,120.0500,120.0500,1,0,run_summary|completed=1|events=23|reason=duration_reached,,,,,,
+1,carla_seed20_00001,carla,20,carla_seed20,3.4000,3.4000,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed20_00002,carla,20,carla_seed20,4.8000,4.8000,1,0,detected_lane_transition,unknown,"(49, 6)",,,,
+3,carla_seed20_00003,carla,20,carla_seed20,7.5500,7.5500,1,0,detected_lane_transition,unknown,"(902, 6)",,,,
+4,carla_seed20_00004,carla,20,carla_seed20,9.6000,9.6000,1,0,detected_lane_transition,unknown,"(48, 6)",,,,
+5,carla_seed20_00005,carla,20,carla_seed20,15.1500,15.1500,1,0,detected_lane_transition,unknown,"(48, 5)",,,,
+6,carla_seed20_00006,carla,20,carla_seed20,15.6500,15.6500,1,0,detected_lane_transition,unknown,"(775, 5)",,,,
+7,carla_seed20_00007,carla,20,carla_seed20,18.4000,18.4000,1,0,detected_lane_transition,unknown,"(47, 5)",,,,
+8,carla_seed20_00008,carla,20,carla_seed20,22.4500,22.4500,1,0,detected_lane_transition,unknown,"(1073, 5)",,,,
+9,carla_seed20_00009,carla,20,carla_seed20,25.1000,25.1000,1,0,detected_lane_transition,unknown,"(46, 5)",,,,
+10,carla_seed20_00010,carla,20,carla_seed20,30.7500,30.7500,1,0,detected_lane_transition,unknown,"(144, 5)",,,,
+11,carla_seed20_00011,carla,20,carla_seed20,33.9500,33.9500,1,0,detected_lane_transition,unknown,"(45, 5)",,,,
+12,carla_seed20_00012,carla,20,carla_seed20,62.6000,62.6000,1,0,detected_lane_transition,unknown,"(6, 5)",,,,
+13,carla_seed20_00013,carla,20,carla_seed20,66.2500,66.2500,1,0,detected_lane_transition,unknown,"(41, 5)",,,,
+14,carla_seed20_00014,carla,20,carla_seed20,79.5000,79.5000,1,0,detected_lane_transition,unknown,"(41, 6)",,,,
+15,carla_seed20_00015,carla,20,carla_seed20,83.2500,83.2500,1,0,detected_lane_transition,unknown,"(1400, 6)",,,,
+16,carla_seed20_00016,carla,20,carla_seed20,89.2000,89.2000,1,0,detected_lane_transition,unknown,"(40, 6)",,,,
+17,carla_seed20_00017,carla,20,carla_seed20,98.1000,98.1000,1,0,detected_lane_transition,unknown,"(40, 5)",,,,
+18,carla_seed20_00018,carla,20,carla_seed20,98.6500,98.6500,1,0,detected_lane_transition,unknown,"(1185, 5)",,,,
+19,carla_seed20_00019,carla,20,carla_seed20,101.1500,101.1500,1,0,detected_lane_transition,unknown,"(39, 5)",,,,
+20,carla_seed20_00020,carla,20,carla_seed20,108.2500,108.2500,1,0,detected_lane_transition,unknown,"(1092, 5)",,,,
+21,carla_seed20_00021,carla,20,carla_seed20,108.4000,108.4000,1,0,detected_lane_transition,unknown,"(1101, 2)",,,,
+22,carla_seed20_00022,carla,20,carla_seed20,114.0000,114.0000,1,0,detected_lane_transition,unknown,"(31, 2)",,,,
+0,carla_seed20_summary,carla,20,carla_seed20,120.0500,120.0500,1,0,run_summary|completed=1|events=22|reason=duration_reached,,,,,,
+1,carla_seed21_00001,carla,21,carla_seed21,3.4000,3.4000,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed21_00002,carla,21,carla_seed21,4.9000,4.9000,1,0,detected_lane_transition,unknown,"(49, 6)",,,,
+3,carla_seed21_00003,carla,21,carla_seed21,9.1000,9.1000,1,0,detected_lane_transition,unknown,"(902, 6)",,,,
+4,carla_seed21_00004,carla,21,carla_seed21,11.6000,11.6000,1,0,detected_lane_transition,unknown,"(48, 6)",,,,
+5,carla_seed21_00005,carla,21,carla_seed21,14.7500,14.7500,1,0,detected_lane_transition,unknown,"(48, 5)",,,,
+6,carla_seed21_00006,carla,21,carla_seed21,19.2500,19.2500,1,0,detected_lane_transition,unknown,"(775, 5)",,,,
+7,carla_seed21_00007,carla,21,carla_seed21,24.1000,24.1000,1,0,detected_lane_transition,unknown,"(47, 5)",,,,
+8,carla_seed21_00008,carla,21,carla_seed21,31.8000,31.8000,1,0,detected_lane_transition,unknown,"(1073, 5)",,,,
+9,carla_seed21_00009,carla,21,carla_seed21,36.1500,36.1500,1,0,detected_lane_transition,unknown,"(46, 5)",,,,
+10,carla_seed21_00010,carla,21,carla_seed21,40.3000,40.3000,1,0,detected_lane_transition,unknown,"(46, 6)",,,,
+11,carla_seed21_00011,carla,21,carla_seed21,42.8500,42.8500,1,0,detected_lane_transition,unknown,"(144, 6)",,,,
+12,carla_seed21_00012,carla,21,carla_seed21,45.6500,45.6500,1,0,detected_lane_transition,unknown,"(45, 6)",,,,
+13,carla_seed21_00013,carla,21,carla_seed21,78.6000,78.6000,1,0,detected_lane_transition,unknown,"(6, 6)",,,,
+14,carla_seed21_00014,carla,21,carla_seed21,82.7000,82.7000,1,0,detected_lane_transition,unknown,"(41, 6)",,,,
+15,carla_seed21_00015,carla,21,carla_seed21,93.6500,93.6500,1,0,detected_lane_transition,unknown,"(41, 5)",,,,
+16,carla_seed21_00016,carla,21,carla_seed21,102.1000,102.1000,1,0,detected_lane_transition,unknown,"(41, 4)",,,,
+17,carla_seed21_00017,carla,21,carla_seed21,104.0500,104.0500,1,0,detected_lane_transition,unknown,"(1400, 4)",,,,
+18,carla_seed21_00018,carla,21,carla_seed21,109.4500,109.4500,1,0,detected_lane_transition,unknown,"(1421, -1)",,,,
+19,carla_seed21_00019,carla,21,carla_seed21,109.7500,109.7500,1,0,detected_lane_transition,unknown,"(1400, 4)",,,,
+20,carla_seed21_00020,carla,21,carla_seed21,110.0000,110.0000,1,0,detected_lane_transition,unknown,"(40, 4)",,,,
+0,carla_seed21_summary,carla,21,carla_seed21,120.0500,120.0500,1,0,run_summary|completed=1|events=20|reason=duration_reached,,,,,,
+1,carla_seed22_00001,carla,22,carla_seed22,3.6500,3.6500,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed22_00002,carla,22,carla_seed22,5.3000,5.3000,1,0,detected_lane_transition,unknown,"(49, 6)",,,,
+3,carla_seed22_00003,carla,22,carla_seed22,8.3000,8.3000,1,0,detected_lane_transition,unknown,"(902, 6)",,,,
+4,carla_seed22_00004,carla,22,carla_seed22,10.3500,10.3500,1,0,detected_lane_transition,unknown,"(48, 6)",,,,
+5,carla_seed22_00005,carla,22,carla_seed22,15.0000,15.0000,1,0,detected_lane_transition,unknown,"(48, 5)",,,,
+6,carla_seed22_00006,carla,22,carla_seed22,15.3500,15.3500,1,0,detected_lane_transition,unknown,"(775, 5)",,,,
+7,carla_seed22_00007,carla,22,carla_seed22,18.0500,18.0500,1,0,detected_lane_transition,unknown,"(47, 5)",,,,
+8,carla_seed22_00008,carla,22,carla_seed22,26.4000,26.4000,1,0,detected_lane_transition,unknown,"(1073, 5)",,,,
+9,carla_seed22_00009,carla,22,carla_seed22,33.5500,33.5500,1,0,detected_lane_transition,unknown,"(46, 5)",,,,
+10,carla_seed22_00010,carla,22,carla_seed22,41.1500,41.1500,1,0,detected_lane_transition,unknown,"(144, 5)",,,,
+11,carla_seed22_00011,carla,22,carla_seed22,45.0000,45.0000,1,0,detected_lane_transition,unknown,"(45, 5)",,,,
+12,carla_seed22_00012,carla,22,carla_seed22,77.3500,77.3500,1,0,detected_lane_transition,unknown,"(6, 5)",,,,
+13,carla_seed22_00013,carla,22,carla_seed22,81.1500,81.1500,1,0,detected_lane_transition,unknown,"(41, 5)",,,,
+14,carla_seed22_00014,carla,22,carla_seed22,92.9000,92.9000,1,0,detected_lane_transition,unknown,"(41, 4)",,,,
+15,carla_seed22_00015,carla,22,carla_seed22,101.0000,101.0000,1,0,detected_lane_transition,unknown,"(1400, 4)",,,,
+16,carla_seed22_00016,carla,22,carla_seed22,107.1000,107.1000,1,0,detected_lane_transition,unknown,"(1421, -1)",,,,
+17,carla_seed22_00017,carla,22,carla_seed22,107.4000,107.4000,1,0,detected_lane_transition,unknown,"(1400, 4)",,,,
+18,carla_seed22_00018,carla,22,carla_seed22,107.6500,107.6500,1,0,detected_lane_transition,unknown,"(40, 4)",,,,
+0,carla_seed22_summary,carla,22,carla_seed22,120.0500,120.0500,1,0,run_summary|completed=1|events=18|reason=duration_reached,,,,,,
+1,carla_seed23_00001,carla,23,carla_seed23,3.4000,3.4000,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed23_00002,carla,23,carla_seed23,4.8000,4.8000,1,0,detected_lane_transition,unknown,"(49, 4)",,,,
+3,carla_seed23_00003,carla,23,carla_seed23,7.5500,7.5500,1,0,detected_lane_transition,unknown,"(902, 4)",,,,
+4,carla_seed23_00004,carla,23,carla_seed23,9.6000,9.6000,1,0,detected_lane_transition,unknown,"(48, 4)",,,,
+5,carla_seed23_00005,carla,23,carla_seed23,13.3500,13.3500,1,0,detected_lane_transition,unknown,"(775, 4)",,,,
+6,carla_seed23_00006,carla,23,carla_seed23,16.3000,16.3000,1,0,detected_lane_transition,unknown,"(47, 4)",,,,
+7,carla_seed23_00007,carla,23,carla_seed23,24.3500,24.3500,1,0,detected_lane_transition,unknown,"(1073, 4)",,,,
+8,carla_seed23_00008,carla,23,carla_seed23,30.5500,30.5500,1,0,detected_lane_transition,unknown,"(46, 4)",,,,
+9,carla_seed23_00009,carla,23,carla_seed23,39.9500,39.9500,1,0,detected_lane_transition,unknown,"(144, 4)",,,,
+10,carla_seed23_00010,carla,23,carla_seed23,44.4000,44.4000,1,0,detected_lane_transition,unknown,"(45, 4)",,,,
+11,carla_seed23_00011,carla,23,carla_seed23,76.3000,76.3000,1,0,detected_lane_transition,unknown,"(6, 4)",,,,
+12,carla_seed23_00012,carla,23,carla_seed23,79.9000,79.9000,1,0,detected_lane_transition,unknown,"(41, 4)",,,,
+13,carla_seed23_00013,carla,23,carla_seed23,96.7000,96.7000,1,0,detected_lane_transition,unknown,"(1400, 4)",,,,
+14,carla_seed23_00014,carla,23,carla_seed23,102.7500,102.7500,1,0,detected_lane_transition,unknown,"(1421, -1)",,,,
+15,carla_seed23_00015,carla,23,carla_seed23,103.0500,103.0500,1,0,detected_lane_transition,unknown,"(1400, 4)",,,,
+16,carla_seed23_00016,carla,23,carla_seed23,103.2500,103.2500,1,0,detected_lane_transition,unknown,"(40, 4)",,,,
+17,carla_seed23_00017,carla,23,carla_seed23,119.0500,119.0500,1,0,detected_lane_transition,unknown,"(40, 3)",,,,
+18,carla_seed23_00018,carla,23,carla_seed23,119.1500,119.1500,1,0,detected_lane_transition,unknown,"(1185, 3)",,,,
+0,carla_seed23_summary,carla,23,carla_seed23,120.0500,120.0500,1,0,run_summary|completed=1|events=18|reason=duration_reached,,,,,,
+1,carla_seed24_00001,carla,24,carla_seed24,3.4000,3.4000,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed24_00002,carla,24,carla_seed24,4.8000,4.8000,1,0,detected_lane_transition,unknown,"(49, 4)",,,,
+3,carla_seed24_00003,carla,24,carla_seed24,7.8000,7.8000,1,0,detected_lane_transition,unknown,"(902, 4)",,,,
+4,carla_seed24_00004,carla,24,carla_seed24,10.0500,10.0500,1,0,detected_lane_transition,unknown,"(48, 4)",,,,
+5,carla_seed24_00005,carla,24,carla_seed24,15.9500,15.9500,1,0,detected_lane_transition,unknown,"(48, 5)",,,,
+6,carla_seed24_00006,carla,24,carla_seed24,16.2000,16.2000,1,0,detected_lane_transition,unknown,"(775, 5)",,,,
+7,carla_seed24_00007,carla,24,carla_seed24,19.1500,19.1500,1,0,detected_lane_transition,unknown,"(47, 5)",,,,
+8,carla_seed24_00008,carla,24,carla_seed24,25.2500,25.2500,1,0,detected_lane_transition,unknown,"(1073, 5)",,,,
+9,carla_seed24_00009,carla,24,carla_seed24,29.3500,29.3500,1,0,detected_lane_transition,unknown,"(46, 5)",,,,
+10,carla_seed24_00010,carla,24,carla_seed24,36.9000,36.9000,1,0,detected_lane_transition,unknown,"(144, 5)",,,,
+11,carla_seed24_00011,carla,24,carla_seed24,40.7000,40.7000,1,0,detected_lane_transition,unknown,"(45, 5)",,,,
+12,carla_seed24_00012,carla,24,carla_seed24,71.2500,71.2500,1,0,detected_lane_transition,unknown,"(6, 5)",,,,
+13,carla_seed24_00013,carla,24,carla_seed24,74.9500,74.9500,1,0,detected_lane_transition,unknown,"(41, 5)",,,,
+14,carla_seed24_00014,carla,24,carla_seed24,85.3500,85.3500,1,0,detected_lane_transition,unknown,"(41, 4)",,,,
+15,carla_seed24_00015,carla,24,carla_seed24,91.4000,91.4000,1,0,detected_lane_transition,unknown,"(1400, 4)",,,,
+16,carla_seed24_00016,carla,24,carla_seed24,102.0000,102.0000,1,0,detected_lane_transition,unknown,"(1421, -1)",,,,
+17,carla_seed24_00017,carla,24,carla_seed24,102.3000,102.3000,1,0,detected_lane_transition,unknown,"(1400, 4)",,,,
+18,carla_seed24_00018,carla,24,carla_seed24,102.5500,102.5500,1,0,detected_lane_transition,unknown,"(40, 4)",,,,
+19,carla_seed24_00019,carla,24,carla_seed24,112.0000,112.0000,1,0,detected_lane_transition,unknown,"(1185, 4)",,,,
+20,carla_seed24_00020,carla,24,carla_seed24,114.5500,114.5500,1,0,detected_lane_transition,unknown,"(39, 4)",,,,
+0,carla_seed24_summary,carla,24,carla_seed24,120.0500,120.0500,1,0,run_summary|completed=1|events=20|reason=duration_reached,,,,,,
+1,carla_seed25_00001,carla,25,carla_seed25,3.4000,3.4000,1,0,detected_lane_transition,unknown,"(49, 5)",,,,
+2,carla_seed25_00002,carla,25,carla_seed25,4.8000,4.8000,1,0,detected_lane_transition,unknown,"(49, 4)",,,,
+3,carla_seed25_00003,carla,25,carla_seed25,7.5500,7.5500,1,0,detected_lane_transition,unknown,"(902, 4)",,,,
+4,carla_seed25_00004,carla,25,carla_seed25,9.6000,9.6000,1,0,detected_lane_transition,unknown,"(48, 4)",,,,
+5,carla_seed25_00005,carla,25,carla_seed25,13.8500,13.8500,1,0,detected_lane_transition,unknown,"(775, 4)",,,,
+6,carla_seed25_00006,carla,25,carla_seed25,17.6000,17.6000,1,0,detected_lane_transition,unknown,"(47, 4)",,,,
+7,carla_seed25_00007,carla,25,carla_seed25,27.3000,27.3000,1,0,detected_lane_transition,unknown,"(1073, 4)",,,,
+8,carla_seed25_00008,carla,25,carla_seed25,33.6000,33.6000,1,0,detected_lane_transition,unknown,"(46, 4)",,,,
+9,carla_seed25_00009,carla,25,carla_seed25,42.2000,42.2000,1,0,detected_lane_transition,unknown,"(144, 4)",,,,
+10,carla_seed25_00010,carla,25,carla_seed25,45.7000,45.7000,1,0,detected_lane_transition,unknown,"(45, 4)",,,,
+11,carla_seed25_00011,carla,25,carla_seed25,75.4500,75.4500,1,0,detected_lane_transition,unknown,"(6, 4)",,,,
+12,carla_seed25_00012,carla,25,carla_seed25,79.1500,79.1500,1,0,detected_lane_transition,unknown,"(41, 4)",,,,
+13,carla_seed25_00013,carla,25,carla_seed25,91.1500,91.1500,1,0,detected_lane_transition,unknown,"(41, 3)",,,,
+14,carla_seed25_00014,carla,25,carla_seed25,95.4000,95.4000,1,0,detected_lane_transition,unknown,"(1400, 3)",,,,
+15,carla_seed25_00015,carla,25,carla_seed25,104.0000,104.0000,1,0,detected_lane_transition,unknown,"(40, 3)",,,,
+0,carla_seed25_summary,carla,25,carla_seed25,120.0500,120.0500,1,0,run_summary|completed=1|events=15|reason=duration_reached,,,,,,
+1,standard_mobil_seed1_00001,standard_mobil,1,standard_mobil_seed1,4.8000,7.6000,1,0,lane_change_completed,left,"(49, 4)",,1.04703,0.20000,0.35000
+2,standard_mobil_seed1_00002,standard_mobil,1,standard_mobil_seed1,21.7500,29.5500,0,1,lane_change_timeout,left,"(47, 3)",,1.11766,0.20000,0.35000
+3,standard_mobil_seed1_00003,standard_mobil,1,standard_mobil_seed1,32.8000,40.7500,0,1,lane_change_timeout,left,"(46, 3)",,1.10466,0.20000,0.35000
+4,standard_mobil_seed1_00004,standard_mobil,1,standard_mobil_seed1,42.4500,50.4000,0,1,lane_change_timeout,left,"(45, 3)",,0.43201,0.20000,0.35000
+5,standard_mobil_seed1_00005,standard_mobil,1,standard_mobil_seed1,84.3000,85.1500,0,1,prepare_check_failed,left,"(41, 3)",,3.40585,0.20000,0.35000
+6,standard_mobil_seed1_00006,standard_mobil,1,standard_mobil_seed1,95.5500,103.5000,0,1,lane_change_timeout,left,"(40, 3)",,1.63458,0.20000,0.35000
+7,standard_mobil_seed1_00007,standard_mobil,1,standard_mobil_seed1,104.5500,112.5000,0,1,lane_change_timeout,left,"(40, 3)",,1.43174,0.20000,0.35000
+0,standard_mobil_seed1_summary,standard_mobil,1,standard_mobil_seed1,120.0500,120.0500,1,0,run_summary|completed=1|events=7|reason=duration_reached,,,,,,
+1,standard_mobil_seed2_00001,standard_mobil,2,standard_mobil_seed2,4.9500,7.5500,1,0,lane_change_completed,right,"(49, 6)",,2.30677,0.20000,0.35000
+2,standard_mobil_seed2_00002,standard_mobil,2,standard_mobil_seed2,20.1000,27.9000,0,1,lane_change_timeout,left,"(47, 5)",,0.74715,0.20000,0.35000
+3,standard_mobil_seed2_00003,standard_mobil,2,standard_mobil_seed2,40.2500,48.2000,0,1,lane_change_timeout,left,"(46, 5)",,1.89921,0.20000,0.35000
+4,standard_mobil_seed2_00004,standard_mobil,2,standard_mobil_seed2,56.8500,64.8000,0,1,lane_change_timeout,left,"(45, 5)",,0.86326,0.20000,0.35000
+5,standard_mobil_seed2_00005,standard_mobil,2,standard_mobil_seed2,97.3500,105.3000,0,1,lane_change_timeout,left,"(41, 5)",,1.73568,0.20000,0.35000
+6,standard_mobil_seed2_00006,standard_mobil,2,standard_mobil_seed2,110.9000,114.0500,1,0,lane_change_completed,left,"(41, 5)",,0.11730,0.20000,0.35000
+0,standard_mobil_seed2_summary,standard_mobil,2,standard_mobil_seed2,120.0500,120.0500,1,0,run_summary|completed=1|events=6|reason=duration_reached,,,,,,
+1,standard_mobil_seed3_00001,standard_mobil,3,standard_mobil_seed3,71.6000,73.5500,1,0,lane_change_completed,right,"(41, 6)",,0.71748,0.20000,0.35000
+0,standard_mobil_seed3_summary,standard_mobil,3,standard_mobil_seed3,120.0500,120.0500,1,0,run_summary|completed=1|events=1|reason=duration_reached,,,,,,
+1,standard_mobil_seed4_00001,standard_mobil,4,standard_mobil_seed4,11.6000,13.9000,1,0,lane_change_completed,left,"(48, 4)",,0.81175,0.20000,0.35000
+0,standard_mobil_seed4_summary,standard_mobil,4,standard_mobil_seed4,120.0500,120.0500,1,0,run_summary|completed=1|events=1|reason=duration_reached,,,,,,
+1,standard_mobil_seed5_00001,standard_mobil,5,standard_mobil_seed5,34.2000,42.1500,0,1,lane_change_timeout,right,"(46, 6)",,2.79834,0.20000,0.35000
+2,standard_mobil_seed5_00002,standard_mobil,5,standard_mobil_seed5,46.0000,53.9500,0,1,lane_change_timeout,left,"(45, 4)",,1.12503,0.20000,0.35000
+3,standard_mobil_seed5_00003,standard_mobil,5,standard_mobil_seed5,92.7000,94.6000,1,0,lane_change_completed,right,"(41, 6)",5570,0.13187,0.20000,0.35000
+0,standard_mobil_seed5_summary,standard_mobil,5,standard_mobil_seed5,120.0500,120.0500,1,0,run_summary|completed=1|events=3|reason=duration_reached,,,,,,
+1,standard_mobil_seed6_00001,standard_mobil,6,standard_mobil_seed6,4.4000,5.2500,0,1,prepare_check_failed,right,"(49, 6)",,2.18595,0.20000,0.35000
+2,standard_mobil_seed6_00002,standard_mobil,6,standard_mobil_seed6,6.3000,7.1500,0,1,prepare_check_failed,right,"(49, 6)",,2.06091,0.20000,0.35000
+3,standard_mobil_seed6_00003,standard_mobil,6,standard_mobil_seed6,12.4500,20.2500,0,1,lane_change_timeout,right,"(48, 6)",,3.69945,0.20000,0.35000
+4,standard_mobil_seed6_00004,standard_mobil,6,standard_mobil_seed6,33.2000,41.1500,0,1,lane_change_timeout,left,"(46, 4)",,5.09281,0.20000,0.35000
+5,standard_mobil_seed6_00005,standard_mobil,6,standard_mobil_seed6,45.0500,53.0000,0,1,lane_change_timeout,left,"(45, 4)",,1.73108,0.20000,0.35000
+6,standard_mobil_seed6_00006,standard_mobil,6,standard_mobil_seed6,63.9500,71.9000,0,1,lane_change_timeout,right,"(45, 6)",5744,-0.43849,0.20000,0.35000
+7,standard_mobil_seed6_00007,standard_mobil,6,standard_mobil_seed6,81.8500,89.8000,0,1,lane_change_timeout,right,"(41, 6)",5744,1.86465,0.20000,0.35000
+8,standard_mobil_seed6_00008,standard_mobil,6,standard_mobil_seed6,90.8500,98.8000,0,1,lane_change_timeout,left,"(41, 4)",,1.31865,0.20000,0.35000
+0,standard_mobil_seed6_summary,standard_mobil,6,standard_mobil_seed6,120.0500,120.0500,1,0,run_summary|completed=1|events=8|reason=duration_reached,,,,,,
+1,standard_mobil_seed7_00001,standard_mobil,7,standard_mobil_seed7,4.4000,6.5500,1,0,lane_change_completed,left,"(49, 4)",,2.77070,0.20000,0.35000
+2,standard_mobil_seed7_00002,standard_mobil,7,standard_mobil_seed7,19.5500,27.3500,0,1,lane_change_timeout,left,"(47, 3)",,1.38498,0.20000,0.35000
+3,standard_mobil_seed7_00003,standard_mobil,7,standard_mobil_seed7,32.1500,40.1000,0,1,lane_change_timeout,left,"(46, 3)",,1.82458,0.20000,0.35000
+4,standard_mobil_seed7_00004,standard_mobil,7,standard_mobil_seed7,49.4500,57.4000,0,1,lane_change_timeout,left,"(45, 3)",,0.35967,0.20000,0.35000
+5,standard_mobil_seed7_00005,standard_mobil,7,standard_mobil_seed7,98.2500,106.2000,0,1,lane_change_timeout,left,"(40, 3)",,0.70318,0.20000,0.35000
+0,standard_mobil_seed7_summary,standard_mobil,7,standard_mobil_seed7,120.0500,120.0500,1,0,run_summary|completed=1|events=5|reason=duration_reached,,,,,,
+1,standard_mobil_seed8_00001,standard_mobil,8,standard_mobil_seed8,23.9500,31.7500,0,1,lane_change_timeout,left,"(47, 4)",,2.35207,0.20000,0.35000
+2,standard_mobil_seed8_00002,standard_mobil,8,standard_mobil_seed8,34.7000,37.6000,1,0,lane_change_completed,left,"(46, 4)",,2.11313,0.20000,0.35000
+3,standard_mobil_seed8_00003,standard_mobil,8,standard_mobil_seed8,85.7000,86.5500,0,1,prepare_check_failed,right,"(41, 5)",6074,3.05756,0.20000,0.35000
+4,standard_mobil_seed8_00004,standard_mobil,8,standard_mobil_seed8,97.2000,105.1500,0,1,lane_change_timeout,right,"(40, 5)",,1.40857,0.20000,0.35000
+5,standard_mobil_seed8_00005,standard_mobil,8,standard_mobil_seed8,106.2000,114.1500,0,1,lane_change_timeout,left,"(40, 3)",,1.25524,0.20000,0.35000
+0,standard_mobil_seed8_summary,standard_mobil,8,standard_mobil_seed8,120.0500,120.0500,1,0,run_summary|completed=1|events=5|reason=duration_reached,,,,,,
+1,standard_mobil_seed9_00001,standard_mobil,9,standard_mobil_seed9,11.2500,13.2500,1,0,lane_change_completed,left,"(48, 4)",,4.75336,0.20000,0.35000
+2,standard_mobil_seed9_00002,standard_mobil,9,standard_mobil_seed9,29.6000,37.4500,0,1,lane_change_timeout,left,"(46, 3)",,0.84477,0.20000,0.35000
+3,standard_mobil_seed9_00003,standard_mobil,9,standard_mobil_seed9,41.5000,49.4500,0,1,lane_change_timeout,left,"(45, 3)",,0.59920,0.20000,0.35000
+4,standard_mobil_seed9_00004,standard_mobil,9,standard_mobil_seed9,99.9500,107.9000,0,1,lane_change_timeout,left,"(40, 3)",,0.84527,0.20000,0.35000
+0,standard_mobil_seed9_summary,standard_mobil,9,standard_mobil_seed9,120.0500,120.0500,1,0,run_summary|completed=1|events=4|reason=duration_reached,,,,,,
+1,standard_mobil_seed10_00001,standard_mobil,10,standard_mobil_seed10,4.4000,6.5000,1,0,lane_change_completed,right,"(49, 6)",,2.77070,0.20000,0.35000
+2,standard_mobil_seed10_00002,standard_mobil,10,standard_mobil_seed10,30.8500,33.9000,1,0,lane_change_completed,left,"(47, 5)",,2.82327,0.20000,0.35000
+3,standard_mobil_seed10_00003,standard_mobil,10,standard_mobil_seed10,93.8000,95.7000,1,0,lane_change_completed,right,"(41, 6)",,0.67120,0.20000,0.35000
+4,standard_mobil_seed10_00004,standard_mobil,10,standard_mobil_seed10,109.3000,117.2500,0,1,lane_change_timeout,left,"(40, 5)",,0.81555,0.20000,0.35000
+0,standard_mobil_seed10_summary,standard_mobil,10,standard_mobil_seed10,120.0500,120.0500,1,0,run_summary|completed=1|events=4|reason=duration_reached,,,,,,
+1,standard_mobil_seed11_00001,standard_mobil,11,standard_mobil_seed11,11.2500,19.0500,0,1,lane_change_timeout,left,"(48, 4)",,0.49382,0.20000,0.35000
+2,standard_mobil_seed11_00002,standard_mobil,11,standard_mobil_seed11,20.0500,27.8500,0,1,lane_change_timeout,left,"(47, 4)",,1.53717,0.20000,0.35000
+3,standard_mobil_seed11_00003,standard_mobil,11,standard_mobil_seed11,30.1500,38.0000,0,1,lane_change_timeout,right,"(46, 6)",,1.72567,0.20000,0.35000
+4,standard_mobil_seed11_00004,standard_mobil,11,standard_mobil_seed11,41.5000,49.4500,0,1,lane_change_timeout,right,"(45, 6)",,0.67442,0.20000,0.35000
+5,standard_mobil_seed11_00005,standard_mobil,11,standard_mobil_seed11,85.7500,87.6000,1,0,lane_change_completed,right,"(41, 6)",,1.05276,0.20000,0.35000
+0,standard_mobil_seed11_summary,standard_mobil,11,standard_mobil_seed11,120.0500,120.0500,1,0,run_summary|completed=1|events=5|reason=duration_reached,,,,,,
+1,standard_mobil_seed12_00001,standard_mobil,12,standard_mobil_seed12,4.3500,6.8500,1,0,lane_change_completed,right,"(49, 6)",,2.09663,0.20000,0.35000
+2,standard_mobil_seed12_00002,standard_mobil,12,standard_mobil_seed12,11.3000,14.5000,1,0,lane_change_completed,left,"(48, 5)",,6.64478,0.20000,0.35000
+3,standard_mobil_seed12_00003,standard_mobil,12,standard_mobil_seed12,22.0000,29.8000,0,1,lane_change_timeout,right,"(47, 6)",,1.11113,0.20000,0.35000
+4,standard_mobil_seed12_00004,standard_mobil,12,standard_mobil_seed12,37.1500,45.1000,0,1,lane_change_timeout,left,"(46, 4)",,1.38076,0.20000,0.35000
+5,standard_mobil_seed12_00005,standard_mobil,12,standard_mobil_seed12,49.4500,57.4000,0,1,lane_change_timeout,left,"(45, 4)",,0.72063,0.20000,0.35000
+6,standard_mobil_seed12_00006,standard_mobil,12,standard_mobil_seed12,96.3500,104.3000,0,1,lane_change_timeout,left,"(41, 4)",,1.23037,0.20000,0.35000
+0,standard_mobil_seed12_summary,standard_mobil,12,standard_mobil_seed12,120.0500,120.0500,1,0,run_summary|completed=1|events=6|reason=duration_reached,,,,,,
+1,standard_mobil_seed13_00001,standard_mobil,13,standard_mobil_seed13,75.2500,76.1000,0,1,prepare_check_failed,right,"(41, 6)",,0.34198,0.20000,0.35000
+2,standard_mobil_seed13_00002,standard_mobil,13,standard_mobil_seed13,87.6000,95.5500,0,1,lane_change_timeout,right,"(40, 6)",,1.07200,0.20000,0.35000
+3,standard_mobil_seed13_00003,standard_mobil,13,standard_mobil_seed13,107.2000,115.1500,0,1,lane_change_timeout,right,"(39, 6)",,1.28107,0.20000,0.35000
+0,standard_mobil_seed13_summary,standard_mobil,13,standard_mobil_seed13,120.0500,120.0500,1,0,run_summary|completed=1|events=3|reason=duration_reached,,,,,,
+1,standard_mobil_seed14_00001,standard_mobil,14,standard_mobil_seed14,24.5000,25.3000,0,1,prepare_check_failed,right,"(47, 6)",,3.41992,0.20000,0.35000
+2,standard_mobil_seed14_00002,standard_mobil,14,standard_mobil_seed14,33.2500,41.2000,0,1,lane_change_timeout,left,"(46, 4)",,4.20957,0.20000,0.35000
+3,standard_mobil_seed14_00003,standard_mobil,14,standard_mobil_seed14,45.0000,52.9500,0,1,lane_change_timeout,left,"(45, 4)",,1.57466,0.20000,0.35000
+4,standard_mobil_seed14_00004,standard_mobil,14,standard_mobil_seed14,54.0000,61.9500,0,1,lane_change_timeout,left,"(45, 4)",7185,0.92017,0.20000,0.35000
+5,standard_mobil_seed14_00005,standard_mobil,14,standard_mobil_seed14,93.3500,101.3000,0,1,lane_change_timeout,right,"(41, 6)",7235,0.08578,0.20000,0.35000
+0,standard_mobil_seed14_summary,standard_mobil,14,standard_mobil_seed14,120.0500,120.0500,1,0,run_summary|completed=1|events=5|reason=duration_reached,,,,,,
+1,standard_mobil_seed15_00001,standard_mobil,15,standard_mobil_seed15,4.4000,6.6000,1,0,lane_change_completed,right,"(49, 6)",,4.52701,0.20000,0.35000
+2,standard_mobil_seed15_00002,standard_mobil,15,standard_mobil_seed15,12.8500,20.6500,0,1,lane_change_timeout,left,"(48, 5)",,1.58385,0.20000,0.35000
+3,standard_mobil_seed15_00003,standard_mobil,15,standard_mobil_seed15,27.6000,35.4500,0,1,lane_change_timeout,left,"(47, 5)",,4.13480,0.20000,0.35000
+4,standard_mobil_seed15_00004,standard_mobil,15,standard_mobil_seed15,87.7000,90.6500,1,0,lane_change_completed,left,"(39, 5)",,1.19543,0.20000,0.35000
+0,standard_mobil_seed15_summary,standard_mobil,15,standard_mobil_seed15,120.0500,120.0500,1,0,run_summary|completed=1|events=4|reason=duration_reached,,,,,,
+1,standard_mobil_seed16_00001,standard_mobil,16,standard_mobil_seed16,11.7500,12.5500,0,1,prepare_check_failed,left,"(48, 4)",,1.32383,0.20000,0.35000
+2,standard_mobil_seed16_00002,standard_mobil,16,standard_mobil_seed16,17.5500,18.3500,0,1,prepare_check_failed,left,"(48, 4)",,2.35876,0.20000,0.35000
+3,standard_mobil_seed16_00003,standard_mobil,16,standard_mobil_seed16,26.5000,34.3500,0,1,lane_change_timeout,left,"(47, 4)",,3.46578,0.20000,0.35000
+4,standard_mobil_seed16_00004,standard_mobil,16,standard_mobil_seed16,38.3500,46.3000,0,1,lane_change_timeout,right,"(46, 6)",,2.72039,0.20000,0.35000
+5,standard_mobil_seed16_00005,standard_mobil,16,standard_mobil_seed16,50.1000,58.0500,0,1,lane_change_timeout,right,"(45, 6)",,1.04530,0.20000,0.35000
+6,standard_mobil_seed16_00006,standard_mobil,16,standard_mobil_seed16,59.1000,67.0500,0,1,lane_change_timeout,right,"(45, 6)",,1.00636,0.20000,0.35000
+7,standard_mobil_seed16_00007,standard_mobil,16,standard_mobil_seed16,95.8000,97.6500,1,0,lane_change_completed,right,"(41, 6)",,1.05834,0.20000,0.35000
+0,standard_mobil_seed16_summary,standard_mobil,16,standard_mobil_seed16,120.0500,120.0500,1,0,run_summary|completed=1|events=7|reason=duration_reached,,,,,,
+1,standard_mobil_seed17_00001,standard_mobil,17,standard_mobil_seed17,4.4000,6.8500,1,0,lane_change_completed,right,"(49, 6)",,2.18466,0.20000,0.35000
+2,standard_mobil_seed17_00002,standard_mobil,17,standard_mobil_seed17,84.7500,87.8500,1,0,lane_change_completed,left,"(39, 5)",,1.29342,0.20000,0.35000
+0,standard_mobil_seed17_summary,standard_mobil,17,standard_mobil_seed17,120.0500,120.0500,1,0,run_summary|completed=1|events=2|reason=duration_reached,,,,,,
+1,standard_mobil_seed18_00001,standard_mobil,18,standard_mobil_seed18,11.6000,12.4000,0,1,prepare_check_failed,left,"(48, 4)",,0.16800,0.20000,0.35000
+2,standard_mobil_seed18_00002,standard_mobil,18,standard_mobil_seed18,20.3500,28.1500,0,1,lane_change_timeout,right,"(47, 6)",,0.32089,0.20000,0.35000
+3,standard_mobil_seed18_00003,standard_mobil,18,standard_mobil_seed18,36.7000,44.6500,0,1,lane_change_timeout,left,"(46, 4)",,2.00555,0.20000,0.35000
+4,standard_mobil_seed18_00004,standard_mobil,18,standard_mobil_seed18,49.9000,57.8500,0,1,lane_change_timeout,left,"(45, 4)",,0.84543,0.20000,0.35000
+5,standard_mobil_seed18_00005,standard_mobil,18,standard_mobil_seed18,58.9000,66.8500,0,1,lane_change_timeout,left,"(45, 4)",,1.00157,0.20000,0.35000
+6,standard_mobil_seed18_00006,standard_mobil,18,standard_mobil_seed18,96.8000,99.3500,1,0,lane_change_completed,left,"(41, 4)",7936,0.44909,0.20000,0.35000
+0,standard_mobil_seed18_summary,standard_mobil,18,standard_mobil_seed18,120.0500,120.0500,1,0,run_summary|completed=1|events=6|reason=duration_reached,,,,,,
+1,standard_mobil_seed19_00001,standard_mobil,19,standard_mobil_seed19,11.3500,19.1500,0,1,lane_change_timeout,left,"(48, 4)",,0.56001,0.20000,0.35000
+2,standard_mobil_seed19_00002,standard_mobil,19,standard_mobil_seed19,20.1500,20.9500,0,1,prepare_check_failed,left,"(47, 4)",,1.07503,0.20000,0.35000
+3,standard_mobil_seed19_00003,standard_mobil,19,standard_mobil_seed19,27.4500,35.3000,0,1,lane_change_timeout,right,"(46, 6)",,0.84915,0.20000,0.35000
+4,standard_mobil_seed19_00004,standard_mobil,19,standard_mobil_seed19,82.8500,84.9000,1,0,lane_change_completed,right,"(41, 6)",,0.98830,0.20000,0.35000
+0,standard_mobil_seed19_summary,standard_mobil,19,standard_mobil_seed19,120.0500,120.0500,1,0,run_summary|completed=1|events=4|reason=duration_reached,,,,,,
+1,standard_mobil_seed20_00001,standard_mobil,20,standard_mobil_seed20,79.1000,81.6500,1,0,lane_change_completed,right,"(41, 6)",,1.29138,0.20000,0.35000
+0,standard_mobil_seed20_summary,standard_mobil,20,standard_mobil_seed20,120.0500,120.0500,1,0,run_summary|completed=1|events=1|reason=duration_reached,,,,,,
+1,standard_mobil_seed21_00001,standard_mobil,21,standard_mobil_seed21,14.5500,16.8500,1,0,lane_change_completed,left,"(48, 4)",,2.19556,0.20000,0.35000
+2,standard_mobil_seed21_00002,standard_mobil,21,standard_mobil_seed21,21.4500,29.2500,0,1,lane_change_timeout,left,"(47, 3)",,1.41265,0.20000,0.35000
+3,standard_mobil_seed21_00003,standard_mobil,21,standard_mobil_seed21,30.2500,38.1000,0,1,lane_change_timeout,left,"(46, 3)",,1.01536,0.20000,0.35000
+4,standard_mobil_seed21_00004,standard_mobil,21,standard_mobil_seed21,95.5000,103.4500,0,1,lane_change_timeout,right,"(40, 5)",,0.68833,0.20000,0.35000
+0,standard_mobil_seed21_summary,standard_mobil,21,standard_mobil_seed21,120.0500,120.0500,1,0,run_summary|completed=1|events=4|reason=duration_reached,,,,,,
+1,standard_mobil_seed22_00001,standard_mobil,22,standard_mobil_seed22,4.9000,7.0500,1,0,lane_change_completed,right,"(49, 6)",,3.05228,0.20000,0.35000
+2,standard_mobil_seed22_00002,standard_mobil,22,standard_mobil_seed22,23.3500,31.1500,0,1,lane_change_timeout,left,"(47, 5)",,2.32698,0.20000,0.35000
+3,standard_mobil_seed22_00003,standard_mobil,22,standard_mobil_seed22,85.2500,93.2000,0,1,lane_change_timeout,left,"(39, 5)",,1.03425,0.20000,0.35000
+4,standard_mobil_seed22_00004,standard_mobil,22,standard_mobil_seed22,94.2500,95.1000,0,1,prepare_check_failed,left,"(39, 5)",,1.24451,0.20000,0.35000
+0,standard_mobil_seed22_summary,standard_mobil,22,standard_mobil_seed22,120.0500,120.0500,1,0,run_summary|completed=1|events=4|reason=duration_reached,,,,,,
+1,standard_mobil_seed23_00001,standard_mobil,23,standard_mobil_seed23,11.2500,12.0500,0,1,prepare_check_failed,left,"(48, 4)",,4.68359,0.20000,0.35000
+2,standard_mobil_seed23_00002,standard_mobil,23,standard_mobil_seed23,13.0500,15.3000,1,0,lane_change_completed,right,"(48, 6)",,1.68944,0.20000,0.35000
+0,standard_mobil_seed23_summary,standard_mobil,23,standard_mobil_seed23,120.0500,120.0500,1,0,run_summary|completed=1|events=2|reason=duration_reached,,,,,,
+1,standard_mobil_seed24_00001,standard_mobil,24,standard_mobil_seed24,11.5000,19.3000,0,1,lane_change_timeout,right,"(48, 6)",,1.88564,0.20000,0.35000
+2,standard_mobil_seed24_00002,standard_mobil,24,standard_mobil_seed24,29.5000,37.3500,0,1,lane_change_timeout,right,"(46, 6)",9080,0.34548,0.20000,0.35000
+3,standard_mobil_seed24_00003,standard_mobil,24,standard_mobil_seed24,87.9500,90.1500,1,0,lane_change_completed,right,"(41, 6)",,1.18490,0.20000,0.35000
+0,standard_mobil_seed24_summary,standard_mobil,24,standard_mobil_seed24,120.0500,120.0500,1,0,run_summary|completed=1|events=3|reason=duration_reached,,,,,,
+1,standard_mobil_seed25_00001,standard_mobil,25,standard_mobil_seed25,28.9000,36.7500,0,1,lane_change_timeout,right,"(46, 6)",,0.93854,0.20000,0.35000
+2,standard_mobil_seed25_00002,standard_mobil,25,standard_mobil_seed25,83.7500,91.7000,0,1,lane_change_timeout,right,"(41, 6)",,1.11119,0.20000,0.35000
+0,standard_mobil_seed25_summary,standard_mobil,25,standard_mobil_seed25,120.0500,120.0500,1,0,run_summary|completed=1|events=2|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed1_00001,dynamic_mobil,1,dynamic_mobil_seed1,4.8000,7.6000,1,0,lane_change_completed,left,"(49, 4)",,1.04703,0.30000,0.41000
+2,dynamic_mobil_seed1_00002,dynamic_mobil,1,dynamic_mobil_seed1,21.7500,29.5500,0,1,lane_change_timeout,left,"(47, 3)",,1.11766,0.26667,0.39000
+3,dynamic_mobil_seed1_00003,dynamic_mobil,1,dynamic_mobil_seed1,32.8000,40.7500,0,1,lane_change_timeout,left,"(46, 3)",,1.10466,0.30000,0.41000
+4,dynamic_mobil_seed1_00004,dynamic_mobil,1,dynamic_mobil_seed1,42.4500,50.4000,0,1,lane_change_timeout,left,"(45, 3)",,0.43201,0.26667,0.39000
+5,dynamic_mobil_seed1_00005,dynamic_mobil,1,dynamic_mobil_seed1,84.3000,85.1500,0,1,prepare_check_failed,left,"(41, 3)",,3.40439,0.26667,0.39000
+6,dynamic_mobil_seed1_00006,dynamic_mobil,1,dynamic_mobil_seed1,95.5500,103.5000,0,1,lane_change_timeout,left,"(40, 3)",,1.63458,0.33333,0.43000
+7,dynamic_mobil_seed1_00007,dynamic_mobil,1,dynamic_mobil_seed1,104.5500,112.5000,0,1,lane_change_timeout,left,"(40, 3)",,1.43174,0.26667,0.39000
+0,dynamic_mobil_seed1_summary,dynamic_mobil,1,dynamic_mobil_seed1,120.0500,120.0500,1,0,run_summary|completed=1|events=7|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed2_00001,dynamic_mobil,2,dynamic_mobil_seed2,4.9500,7.5500,1,0,lane_change_completed,right,"(49, 6)",,2.30677,0.36667,0.45000
+2,dynamic_mobil_seed2_00002,dynamic_mobil,2,dynamic_mobil_seed2,20.1000,27.9000,0,1,lane_change_timeout,left,"(47, 5)",,0.74715,0.25000,0.38000
+3,dynamic_mobil_seed2_00003,dynamic_mobil,2,dynamic_mobil_seed2,40.2500,48.2000,0,1,lane_change_timeout,left,"(46, 5)",,1.89921,0.23333,0.37000
+4,dynamic_mobil_seed2_00004,dynamic_mobil,2,dynamic_mobil_seed2,56.8500,64.8000,0,1,lane_change_timeout,left,"(45, 5)",,0.86326,0.21667,0.36000
+5,dynamic_mobil_seed2_00005,dynamic_mobil,2,dynamic_mobil_seed2,97.3500,105.3000,0,1,lane_change_timeout,left,"(41, 5)",,1.73568,0.23333,0.37000
+6,dynamic_mobil_seed2_00006,dynamic_mobil,2,dynamic_mobil_seed2,110.9000,114.0500,1,0,lane_change_completed,left,"(41, 5)",,0.11730,0.30000,0.41000
+0,dynamic_mobil_seed2_summary,dynamic_mobil,2,dynamic_mobil_seed2,120.0500,120.0500,1,0,run_summary|completed=1|events=6|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed3_00001,dynamic_mobil,3,dynamic_mobil_seed3,71.6000,73.5500,1,0,lane_change_completed,right,"(41, 6)",,0.71748,0.28333,0.40000
+0,dynamic_mobil_seed3_summary,dynamic_mobil,3,dynamic_mobil_seed3,120.0500,120.0500,1,0,run_summary|completed=1|events=1|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed4_00001,dynamic_mobil,4,dynamic_mobil_seed4,11.6000,13.9000,1,0,lane_change_completed,left,"(48, 4)",,0.81175,0.36667,0.45000
+0,dynamic_mobil_seed4_summary,dynamic_mobil,4,dynamic_mobil_seed4,120.0500,120.0500,1,0,run_summary|completed=1|events=1|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed5_00001,dynamic_mobil,5,dynamic_mobil_seed5,34.2000,42.1500,0,1,lane_change_timeout,right,"(46, 6)",,2.79834,0.30000,0.41000
+2,dynamic_mobil_seed5_00002,dynamic_mobil,5,dynamic_mobil_seed5,46.0000,53.9500,0,1,lane_change_timeout,left,"(45, 4)",,1.12503,0.26667,0.39000
+3,dynamic_mobil_seed5_00003,dynamic_mobil,5,dynamic_mobil_seed5,92.7000,94.6000,1,0,lane_change_completed,right,"(41, 6)",10195,-0.01354,0.36963,0.40000
+0,dynamic_mobil_seed5_summary,dynamic_mobil,5,dynamic_mobil_seed5,120.0500,120.0500,1,0,run_summary|completed=1|events=3|reason=duration_reached,,,,,,
+0,dynamic_mobil_seed6_summary,dynamic_mobil,6,dynamic_mobil_seed6,0.0000,0.0000,0,1,run_summary|completed=0|events=0|reason=cleanup_before_normal_finish,,,,,,
+0,dynamic_mobil_seed7_summary,dynamic_mobil,7,dynamic_mobil_seed7,0.0000,0.0000,0,1,run_summary|completed=0|events=0|reason=cleanup_before_normal_finish,,,,,,
+0,dynamic_mobil_seed8_summary,dynamic_mobil,8,dynamic_mobil_seed8,0.0000,0.0000,0,1,run_summary|completed=0|events=0|reason=cleanup_before_normal_finish,,,,,,
+0,dynamic_mobil_seed9_summary,dynamic_mobil,9,dynamic_mobil_seed9,0.0000,0.0000,0,1,run_summary|completed=0|events=0|reason=cleanup_before_normal_finish,,,,,,
+0,dynamic_mobil_seed10_summary,dynamic_mobil,10,dynamic_mobil_seed10,0.0000,0.0000,0,1,run_summary|completed=0|events=0|reason=cleanup_before_normal_finish,,,,,,
+0,dynamic_mobil_seed11_summary,dynamic_mobil,11,dynamic_mobil_seed11,0.0000,0.0000,0,1,run_summary|completed=0|events=0|reason=cleanup_before_normal_finish,,,,,,
+0,dynamic_mobil_seed12_summary,dynamic_mobil,12,dynamic_mobil_seed12,0.0000,0.0000,0,1,run_summary|completed=0|events=0|reason=cleanup_before_normal_finish,,,,,,
+0,dynamic_mobil_seed13_summary,dynamic_mobil,13,dynamic_mobil_seed13,0.0000,0.0000,0,1,run_summary|completed=0|events=0|reason=cleanup_before_normal_finish,,,,,,
+1,dynamic_mobil_seed14_00001,dynamic_mobil,14,dynamic_mobil_seed14,24.5000,25.3000,0,1,prepare_check_failed,right,"(47, 6)",,3.41992,0.28333,0.40000
+0,dynamic_mobil_seed14_summary,dynamic_mobil,14,dynamic_mobil_seed14,32.9500,32.9500,0,1,run_summary|completed=0|events=1|reason=cleanup_before_normal_finish,,,,,,
+0,carla_seed10_summary,carla,10,,0.0000,0.0000,0,1,run_summary|completed=0|events=0|reason=cleanup_before_normal_finish,,,,,,
+1,dynamic_mobil_seed1_00001,dynamic_mobil,1,dynamic_mobil_seed1,4.8000,7.6000,1,0,lane_change_completed,left,"(49, 4)",,1.04703,0.30000,0.41000
+2,dynamic_mobil_seed1_00002,dynamic_mobil,1,dynamic_mobil_seed1,21.7500,29.5500,0,1,lane_change_timeout,left,"(47, 3)",,1.11766,0.26667,0.39000
+3,dynamic_mobil_seed1_00003,dynamic_mobil,1,dynamic_mobil_seed1,32.8000,40.7500,0,1,lane_change_timeout,left,"(46, 3)",,1.10466,0.30000,0.41000
+4,dynamic_mobil_seed1_00004,dynamic_mobil,1,dynamic_mobil_seed1,42.4500,50.4000,0,1,lane_change_timeout,left,"(45, 3)",,0.43201,0.26667,0.39000
+5,dynamic_mobil_seed1_00005,dynamic_mobil,1,dynamic_mobil_seed1,84.3000,85.1500,0,1,prepare_check_failed,left,"(41, 3)",,3.40439,0.26667,0.39000
+6,dynamic_mobil_seed1_00006,dynamic_mobil,1,dynamic_mobil_seed1,95.5500,103.5000,0,1,lane_change_timeout,left,"(40, 3)",,1.63458,0.33333,0.43000
+7,dynamic_mobil_seed1_00007,dynamic_mobil,1,dynamic_mobil_seed1,104.5500,112.5000,0,1,lane_change_timeout,left,"(40, 3)",,1.43174,0.26667,0.39000
+0,dynamic_mobil_seed1_summary,dynamic_mobil,1,dynamic_mobil_seed1,120.0500,120.0500,1,0,run_summary|completed=1|events=7|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed2_00001,dynamic_mobil,2,dynamic_mobil_seed2,4.9500,7.5500,1,0,lane_change_completed,right,"(49, 6)",,2.30677,0.36667,0.45000
+2,dynamic_mobil_seed2_00002,dynamic_mobil,2,dynamic_mobil_seed2,20.1000,27.9000,0,1,lane_change_timeout,left,"(47, 5)",,0.74715,0.25000,0.38000
+3,dynamic_mobil_seed2_00003,dynamic_mobil,2,dynamic_mobil_seed2,40.2500,48.2000,0,1,lane_change_timeout,left,"(46, 5)",,1.89921,0.23333,0.37000
+4,dynamic_mobil_seed2_00004,dynamic_mobil,2,dynamic_mobil_seed2,56.8500,64.8000,0,1,lane_change_timeout,left,"(45, 5)",,0.86326,0.21667,0.36000
+5,dynamic_mobil_seed2_00005,dynamic_mobil,2,dynamic_mobil_seed2,97.3500,105.3000,0,1,lane_change_timeout,left,"(41, 5)",,1.73568,0.23333,0.37000
+6,dynamic_mobil_seed2_00006,dynamic_mobil,2,dynamic_mobil_seed2,110.9000,114.0500,1,0,lane_change_completed,left,"(41, 5)",,0.11730,0.30000,0.41000
+0,dynamic_mobil_seed2_summary,dynamic_mobil,2,dynamic_mobil_seed2,120.0500,120.0500,1,0,run_summary|completed=1|events=6|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed3_00001,dynamic_mobil,3,dynamic_mobil_seed3,71.6000,73.5500,1,0,lane_change_completed,right,"(41, 6)",,0.71748,0.28333,0.40000
+0,dynamic_mobil_seed3_summary,dynamic_mobil,3,dynamic_mobil_seed3,120.0500,120.0500,1,0,run_summary|completed=1|events=1|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed4_00001,dynamic_mobil,4,dynamic_mobil_seed4,11.6000,13.9000,1,0,lane_change_completed,left,"(48, 4)",,0.81175,0.36667,0.45000
+0,dynamic_mobil_seed4_summary,dynamic_mobil,4,dynamic_mobil_seed4,120.0500,120.0500,1,0,run_summary|completed=1|events=1|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed5_00001,dynamic_mobil,5,dynamic_mobil_seed5,34.2000,42.1500,0,1,lane_change_timeout,right,"(46, 6)",,2.79834,0.30000,0.41000
+2,dynamic_mobil_seed5_00002,dynamic_mobil,5,dynamic_mobil_seed5,46.0000,53.9500,0,1,lane_change_timeout,left,"(45, 4)",,1.12503,0.26667,0.39000
+3,dynamic_mobil_seed5_00003,dynamic_mobil,5,dynamic_mobil_seed5,92.7000,94.6000,1,0,lane_change_completed,right,"(41, 6)",1253,-0.01354,0.36963,0.40000
+0,dynamic_mobil_seed5_summary,dynamic_mobil,5,dynamic_mobil_seed5,120.0500,120.0500,1,0,run_summary|completed=1|events=3|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed6_00001,dynamic_mobil,6,dynamic_mobil_seed6,4.4000,5.2500,0,1,prepare_check_failed,right,"(49, 6)",,2.18595,0.36667,0.45000
+2,dynamic_mobil_seed6_00002,dynamic_mobil,6,dynamic_mobil_seed6,6.3000,7.1500,0,1,prepare_check_failed,right,"(49, 6)",,2.06091,0.40000,0.47000
+3,dynamic_mobil_seed6_00003,dynamic_mobil,6,dynamic_mobil_seed6,12.4500,20.2500,0,1,lane_change_timeout,right,"(48, 6)",,3.69945,0.38333,0.46000
+4,dynamic_mobil_seed6_00004,dynamic_mobil,6,dynamic_mobil_seed6,33.2000,41.1500,0,1,lane_change_timeout,left,"(46, 4)",,5.09281,0.26667,0.39000
+5,dynamic_mobil_seed6_00005,dynamic_mobil,6,dynamic_mobil_seed6,45.0500,53.0000,0,1,lane_change_timeout,left,"(45, 4)",,1.73108,0.23333,0.37000
+6,dynamic_mobil_seed6_00006,dynamic_mobil,6,dynamic_mobil_seed6,63.9500,71.9000,0,1,lane_change_timeout,right,"(45, 6)",1427,0.06149,0.25000,0.18500
+7,dynamic_mobil_seed6_00007,dynamic_mobil,6,dynamic_mobil_seed6,81.8500,89.8000,0,1,lane_change_timeout,right,"(41, 6)",1427,1.85463,0.23333,0.37000
+8,dynamic_mobil_seed6_00008,dynamic_mobil,6,dynamic_mobil_seed6,90.8500,98.8000,0,1,lane_change_timeout,left,"(41, 4)",,1.31865,0.28333,0.40000
+0,dynamic_mobil_seed6_summary,dynamic_mobil,6,dynamic_mobil_seed6,120.0500,120.0500,1,0,run_summary|completed=1|events=8|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed7_00001,dynamic_mobil,7,dynamic_mobil_seed7,4.4000,6.5500,1,0,lane_change_completed,left,"(49, 4)",,2.77070,0.31667,0.42000
+2,dynamic_mobil_seed7_00002,dynamic_mobil,7,dynamic_mobil_seed7,19.5500,27.3500,0,1,lane_change_timeout,left,"(47, 3)",,1.38498,0.28333,0.40000
+3,dynamic_mobil_seed7_00003,dynamic_mobil,7,dynamic_mobil_seed7,32.1500,40.1000,0,1,lane_change_timeout,left,"(46, 3)",,1.82458,0.26667,0.39000
+4,dynamic_mobil_seed7_00004,dynamic_mobil,7,dynamic_mobil_seed7,49.4500,57.4000,0,1,lane_change_timeout,left,"(45, 3)",,0.35967,0.23333,0.37000
+5,dynamic_mobil_seed7_00005,dynamic_mobil,7,dynamic_mobil_seed7,98.2500,106.2000,0,1,lane_change_timeout,left,"(40, 3)",,0.70318,0.26667,0.39000
+0,dynamic_mobil_seed7_summary,dynamic_mobil,7,dynamic_mobil_seed7,120.0500,120.0500,1,0,run_summary|completed=1|events=5|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed8_00001,dynamic_mobil,8,dynamic_mobil_seed8,23.9500,31.7500,0,1,lane_change_timeout,left,"(47, 4)",,2.35207,0.26667,0.39000
+2,dynamic_mobil_seed8_00002,dynamic_mobil,8,dynamic_mobil_seed8,34.7000,37.6000,1,0,lane_change_completed,left,"(46, 4)",,2.11313,0.30000,0.41000
+3,dynamic_mobil_seed8_00003,dynamic_mobil,8,dynamic_mobil_seed8,85.7000,86.5500,0,1,prepare_check_failed,right,"(41, 5)",1757,3.04425,0.29478,0.39000
+4,dynamic_mobil_seed8_00004,dynamic_mobil,8,dynamic_mobil_seed8,97.2000,105.1500,0,1,lane_change_timeout,right,"(40, 5)",,1.40857,0.28333,0.40000
+5,dynamic_mobil_seed8_00005,dynamic_mobil,8,dynamic_mobil_seed8,106.2000,114.1500,0,1,lane_change_timeout,left,"(40, 3)",,1.25524,0.23333,0.37000
+0,dynamic_mobil_seed8_summary,dynamic_mobil,8,dynamic_mobil_seed8,120.0500,120.0500,1,0,run_summary|completed=1|events=5|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed9_00001,dynamic_mobil,9,dynamic_mobil_seed9,11.2500,13.2500,1,0,lane_change_completed,left,"(48, 4)",,4.75336,0.40000,0.47000
+2,dynamic_mobil_seed9_00002,dynamic_mobil,9,dynamic_mobil_seed9,29.6000,37.4500,0,1,lane_change_timeout,left,"(46, 3)",,0.84477,0.23333,0.37000
+3,dynamic_mobil_seed9_00003,dynamic_mobil,9,dynamic_mobil_seed9,41.5000,49.4500,0,1,lane_change_timeout,left,"(45, 3)",,0.59920,0.23333,0.37000
+4,dynamic_mobil_seed9_00004,dynamic_mobil,9,dynamic_mobil_seed9,99.9500,107.9000,0,1,lane_change_timeout,left,"(40, 3)",,0.84527,0.31667,0.42000
+0,dynamic_mobil_seed9_summary,dynamic_mobil,9,dynamic_mobil_seed9,120.0500,120.0500,1,0,run_summary|completed=1|events=4|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed10_00001,dynamic_mobil,10,dynamic_mobil_seed10,4.4000,6.5000,1,0,lane_change_completed,right,"(49, 6)",,2.77070,0.36667,0.45000
+2,dynamic_mobil_seed10_00002,dynamic_mobil,10,dynamic_mobil_seed10,30.8500,33.9000,1,0,lane_change_completed,left,"(47, 5)",,2.82327,0.26667,0.39000
+3,dynamic_mobil_seed10_00003,dynamic_mobil,10,dynamic_mobil_seed10,93.8000,95.7000,1,0,lane_change_completed,right,"(41, 6)",,0.67120,0.28333,0.40000
+4,dynamic_mobil_seed10_00004,dynamic_mobil,10,dynamic_mobil_seed10,109.3000,117.2500,0,1,lane_change_timeout,left,"(40, 5)",,0.81555,0.33333,0.43000
+0,dynamic_mobil_seed10_summary,dynamic_mobil,10,dynamic_mobil_seed10,120.0500,120.0500,1,0,run_summary|completed=1|events=4|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed11_00001,dynamic_mobil,11,dynamic_mobil_seed11,11.2500,19.0500,0,1,lane_change_timeout,left,"(48, 4)",,0.49382,0.38333,0.46000
+2,dynamic_mobil_seed11_00002,dynamic_mobil,11,dynamic_mobil_seed11,20.0500,27.8500,0,1,lane_change_timeout,left,"(47, 4)",,1.53717,0.33333,0.43000
+3,dynamic_mobil_seed11_00003,dynamic_mobil,11,dynamic_mobil_seed11,30.1500,38.0000,0,1,lane_change_timeout,right,"(46, 6)",,1.72567,0.31667,0.42000
+4,dynamic_mobil_seed11_00004,dynamic_mobil,11,dynamic_mobil_seed11,41.5000,49.4500,0,1,lane_change_timeout,right,"(45, 6)",,0.67442,0.26667,0.39000
+5,dynamic_mobil_seed11_00005,dynamic_mobil,11,dynamic_mobil_seed11,85.7500,87.6000,1,0,lane_change_completed,right,"(41, 6)",,1.05276,0.31667,0.42000
+0,dynamic_mobil_seed11_summary,dynamic_mobil,11,dynamic_mobil_seed11,120.0500,120.0500,1,0,run_summary|completed=1|events=5|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed12_00001,dynamic_mobil,12,dynamic_mobil_seed12,4.3500,6.8500,1,0,lane_change_completed,right,"(49, 6)",,2.09663,0.33333,0.43000
+2,dynamic_mobil_seed12_00002,dynamic_mobil,12,dynamic_mobil_seed12,11.3000,14.5000,1,0,lane_change_completed,left,"(48, 5)",,6.64478,0.40000,0.47000
+3,dynamic_mobil_seed12_00003,dynamic_mobil,12,dynamic_mobil_seed12,22.0000,29.8000,0,1,lane_change_timeout,right,"(47, 6)",,1.11113,0.30000,0.41000
+4,dynamic_mobil_seed12_00004,dynamic_mobil,12,dynamic_mobil_seed12,37.1500,45.1000,0,1,lane_change_timeout,left,"(46, 4)",,1.38076,0.28333,0.40000
+5,dynamic_mobil_seed12_00005,dynamic_mobil,12,dynamic_mobil_seed12,49.4500,57.4000,0,1,lane_change_timeout,left,"(45, 4)",,0.72063,0.25000,0.38000
+6,dynamic_mobil_seed12_00006,dynamic_mobil,12,dynamic_mobil_seed12,96.3500,104.3000,0,1,lane_change_timeout,left,"(41, 4)",,1.28405,0.31667,0.42000
+0,dynamic_mobil_seed12_summary,dynamic_mobil,12,dynamic_mobil_seed12,120.0500,120.0500,1,0,run_summary|completed=1|events=6|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed13_00001,dynamic_mobil,13,dynamic_mobil_seed13,75.2500,76.1000,0,1,prepare_check_failed,right,"(41, 6)",,0.34198,0.26667,0.39000
+2,dynamic_mobil_seed13_00002,dynamic_mobil,13,dynamic_mobil_seed13,87.6000,95.5500,0,1,lane_change_timeout,right,"(40, 6)",,1.07200,0.30000,0.41000
+3,dynamic_mobil_seed13_00003,dynamic_mobil,13,dynamic_mobil_seed13,107.2000,115.1500,0,1,lane_change_timeout,right,"(39, 6)",,1.28107,0.30000,0.41000
+0,dynamic_mobil_seed13_summary,dynamic_mobil,13,dynamic_mobil_seed13,120.0500,120.0500,1,0,run_summary|completed=1|events=3|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed14_00001,dynamic_mobil,14,dynamic_mobil_seed14,24.5000,25.3000,0,1,prepare_check_failed,right,"(47, 6)",,3.41992,0.28333,0.40000
+2,dynamic_mobil_seed14_00002,dynamic_mobil,14,dynamic_mobil_seed14,33.2500,41.2000,0,1,lane_change_timeout,left,"(46, 4)",,4.20957,0.25000,0.38000
+3,dynamic_mobil_seed14_00003,dynamic_mobil,14,dynamic_mobil_seed14,45.0000,52.9500,0,1,lane_change_timeout,left,"(45, 4)",,1.57466,0.25000,0.38000
+4,dynamic_mobil_seed14_00004,dynamic_mobil,14,dynamic_mobil_seed14,54.0000,61.9500,0,1,lane_change_timeout,left,"(45, 4)",2868,0.90129,0.61621,0.37000
+5,dynamic_mobil_seed14_00005,dynamic_mobil,14,dynamic_mobil_seed14,93.3500,101.3000,0,1,lane_change_timeout,right,"(41, 6)",2918,0.00240,0.51357,0.42000
+0,dynamic_mobil_seed14_summary,dynamic_mobil,14,dynamic_mobil_seed14,120.0500,120.0500,1,0,run_summary|completed=1|events=5|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed15_00001,dynamic_mobil,15,dynamic_mobil_seed15,4.4000,6.6000,1,0,lane_change_completed,right,"(49, 6)",,4.52701,0.33333,0.43000
+2,dynamic_mobil_seed15_00002,dynamic_mobil,15,dynamic_mobil_seed15,12.8500,20.6500,0,1,lane_change_timeout,left,"(48, 5)",,1.58385,0.36667,0.45000
+3,dynamic_mobil_seed15_00003,dynamic_mobil,15,dynamic_mobil_seed15,27.6000,35.4500,0,1,lane_change_timeout,left,"(47, 5)",,4.13480,0.21667,0.36000
+4,dynamic_mobil_seed15_00004,dynamic_mobil,15,dynamic_mobil_seed15,87.7000,90.6500,1,0,lane_change_completed,left,"(39, 5)",,1.19543,0.23333,0.37000
+0,dynamic_mobil_seed15_summary,dynamic_mobil,15,dynamic_mobil_seed15,120.0500,120.0500,1,0,run_summary|completed=1|events=4|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed16_00001,dynamic_mobil,16,dynamic_mobil_seed16,11.7500,12.5500,0,1,prepare_check_failed,left,"(48, 4)",,1.32383,0.38333,0.46000
+2,dynamic_mobil_seed16_00002,dynamic_mobil,16,dynamic_mobil_seed16,17.5500,18.3500,0,1,prepare_check_failed,left,"(48, 4)",,2.35876,0.31667,0.42000
+3,dynamic_mobil_seed16_00003,dynamic_mobil,16,dynamic_mobil_seed16,26.5000,34.3500,0,1,lane_change_timeout,left,"(47, 4)",,3.46578,0.26667,0.39000
+4,dynamic_mobil_seed16_00004,dynamic_mobil,16,dynamic_mobil_seed16,38.3500,46.3000,0,1,lane_change_timeout,right,"(46, 6)",,2.72039,0.23333,0.37000
+5,dynamic_mobil_seed16_00005,dynamic_mobil,16,dynamic_mobil_seed16,50.1000,58.0500,0,1,lane_change_timeout,right,"(45, 6)",,1.04530,0.21667,0.36000
+6,dynamic_mobil_seed16_00006,dynamic_mobil,16,dynamic_mobil_seed16,59.1000,67.0500,0,1,lane_change_timeout,right,"(45, 6)",,1.00636,0.21667,0.36000
+7,dynamic_mobil_seed16_00007,dynamic_mobil,16,dynamic_mobil_seed16,95.8000,97.6500,1,0,lane_change_completed,right,"(41, 6)",,1.05834,0.30000,0.41000
+0,dynamic_mobil_seed16_summary,dynamic_mobil,16,dynamic_mobil_seed16,120.0500,120.0500,1,0,run_summary|completed=1|events=7|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed17_00001,dynamic_mobil,17,dynamic_mobil_seed17,4.4000,6.8500,1,0,lane_change_completed,right,"(49, 6)",,2.18466,0.36667,0.45000
+2,dynamic_mobil_seed17_00002,dynamic_mobil,17,dynamic_mobil_seed17,84.7500,87.8500,1,0,lane_change_completed,left,"(39, 5)",,1.29342,0.25000,0.38000
+0,dynamic_mobil_seed17_summary,dynamic_mobil,17,dynamic_mobil_seed17,120.0500,120.0500,1,0,run_summary|completed=1|events=2|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed18_00001,dynamic_mobil,18,dynamic_mobil_seed18,11.6000,12.4000,0,1,prepare_check_failed,left,"(48, 4)",,0.16800,0.40000,0.47000
+2,dynamic_mobil_seed18_00002,dynamic_mobil,18,dynamic_mobil_seed18,20.3500,28.1500,0,1,lane_change_timeout,right,"(47, 6)",,0.32089,0.31667,0.42000
+3,dynamic_mobil_seed18_00003,dynamic_mobil,18,dynamic_mobil_seed18,36.7000,44.6500,0,1,lane_change_timeout,left,"(46, 4)",,2.00555,0.30000,0.41000
+4,dynamic_mobil_seed18_00004,dynamic_mobil,18,dynamic_mobil_seed18,49.9000,57.8500,0,1,lane_change_timeout,left,"(45, 4)",,0.84543,0.25000,0.38000
+5,dynamic_mobil_seed18_00005,dynamic_mobil,18,dynamic_mobil_seed18,58.9000,66.8500,0,1,lane_change_timeout,left,"(45, 4)",,1.02356,0.26667,0.39000
+6,dynamic_mobil_seed18_00006,dynamic_mobil,18,dynamic_mobil_seed18,96.8000,99.3500,1,0,lane_change_completed,left,"(41, 4)",3619,0.35643,0.95778,0.42000
+0,dynamic_mobil_seed18_summary,dynamic_mobil,18,dynamic_mobil_seed18,120.0500,120.0500,1,0,run_summary|completed=1|events=6|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed19_00001,dynamic_mobil,19,dynamic_mobil_seed19,11.3500,19.1500,0,1,lane_change_timeout,left,"(48, 4)",,0.56001,0.38333,0.46000
+2,dynamic_mobil_seed19_00002,dynamic_mobil,19,dynamic_mobil_seed19,20.1500,20.9500,0,1,prepare_check_failed,left,"(47, 4)",,1.07503,0.26667,0.39000
+3,dynamic_mobil_seed19_00003,dynamic_mobil,19,dynamic_mobil_seed19,27.4500,35.3000,0,1,lane_change_timeout,right,"(46, 6)",,0.84915,0.30000,0.41000
+4,dynamic_mobil_seed19_00004,dynamic_mobil,19,dynamic_mobil_seed19,82.8500,84.9000,1,0,lane_change_completed,right,"(41, 6)",,0.98830,0.30000,0.41000
+0,dynamic_mobil_seed19_summary,dynamic_mobil,19,dynamic_mobil_seed19,120.0500,120.0500,1,0,run_summary|completed=1|events=4|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed20_00001,dynamic_mobil,20,dynamic_mobil_seed20,79.1000,81.6500,1,0,lane_change_completed,right,"(41, 6)",,1.29138,0.30000,0.41000
+0,dynamic_mobil_seed20_summary,dynamic_mobil,20,dynamic_mobil_seed20,120.0500,120.0500,1,0,run_summary|completed=1|events=1|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed21_00001,dynamic_mobil,21,dynamic_mobil_seed21,14.5500,16.8500,1,0,lane_change_completed,left,"(48, 4)",,2.19556,0.40000,0.47000
+2,dynamic_mobil_seed21_00002,dynamic_mobil,21,dynamic_mobil_seed21,21.4500,29.2500,0,1,lane_change_timeout,left,"(47, 3)",,1.41265,0.31667,0.42000
+3,dynamic_mobil_seed21_00003,dynamic_mobil,21,dynamic_mobil_seed21,30.2500,38.1000,0,1,lane_change_timeout,left,"(46, 3)",,1.01536,0.25000,0.38000
+4,dynamic_mobil_seed21_00004,dynamic_mobil,21,dynamic_mobil_seed21,95.5000,103.4500,0,1,lane_change_timeout,right,"(40, 5)",,0.68833,0.26667,0.39000
+0,dynamic_mobil_seed21_summary,dynamic_mobil,21,dynamic_mobil_seed21,120.0500,120.0500,1,0,run_summary|completed=1|events=4|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed22_00001,dynamic_mobil,22,dynamic_mobil_seed22,4.9000,7.0500,1,0,lane_change_completed,right,"(49, 6)",,3.05228,0.33333,0.43000
+2,dynamic_mobil_seed22_00002,dynamic_mobil,22,dynamic_mobil_seed22,23.3500,31.1500,0,1,lane_change_timeout,left,"(47, 5)",,2.32698,0.25000,0.38000
+3,dynamic_mobil_seed22_00003,dynamic_mobil,22,dynamic_mobil_seed22,85.2500,93.2000,0,1,lane_change_timeout,left,"(39, 5)",,1.03425,0.28333,0.40000
+4,dynamic_mobil_seed22_00004,dynamic_mobil,22,dynamic_mobil_seed22,94.2500,95.1000,0,1,prepare_check_failed,left,"(39, 5)",,1.24451,0.28333,0.40000
+0,dynamic_mobil_seed22_summary,dynamic_mobil,22,dynamic_mobil_seed22,120.0500,120.0500,1,0,run_summary|completed=1|events=4|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed23_00001,dynamic_mobil,23,dynamic_mobil_seed23,11.2500,12.0500,0,1,prepare_check_failed,left,"(48, 4)",,4.68359,0.35000,0.44000
+2,dynamic_mobil_seed23_00002,dynamic_mobil,23,dynamic_mobil_seed23,13.0500,15.3000,1,0,lane_change_completed,right,"(48, 6)",,1.68944,0.35000,0.44000
+0,dynamic_mobil_seed23_summary,dynamic_mobil,23,dynamic_mobil_seed23,120.0500,120.0500,1,0,run_summary|completed=1|events=2|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed24_00001,dynamic_mobil,24,dynamic_mobil_seed24,11.5000,19.3000,0,1,lane_change_timeout,right,"(48, 6)",,1.88564,0.28333,0.40000
+2,dynamic_mobil_seed24_00002,dynamic_mobil,24,dynamic_mobil_seed24,29.5000,37.3500,0,1,lane_change_timeout,right,"(46, 6)",4763,0.18069,0.28333,0.40000
+3,dynamic_mobil_seed24_00003,dynamic_mobil,24,dynamic_mobil_seed24,87.9500,90.1500,1,0,lane_change_completed,right,"(41, 6)",,1.18490,0.26667,0.39000
+0,dynamic_mobil_seed24_summary,dynamic_mobil,24,dynamic_mobil_seed24,120.0500,120.0500,1,0,run_summary|completed=1|events=3|reason=duration_reached,,,,,,
+1,dynamic_mobil_seed25_00001,dynamic_mobil,25,dynamic_mobil_seed25,28.9000,36.7500,0,1,lane_change_timeout,right,"(46, 6)",,0.93854,0.28333,0.40000
+2,dynamic_mobil_seed25_00002,dynamic_mobil,25,dynamic_mobil_seed25,83.7500,91.7000,0,1,lane_change_timeout,right,"(41, 6)",,1.11119,0.31667,0.42000
+0,dynamic_mobil_seed25_summary,dynamic_mobil,25,dynamic_mobil_seed25,120.0500,120.0500,1,0,run_summary|completed=1|events=2|reason=duration_reached,,,,,,
