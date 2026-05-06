@@ -20,29 +20,50 @@ from typing import List, Optional, Sequence, Tuple
 
 try:
     from carla_bootstrap import import_carla
+    from config import ALGORITHMS, SCENARIO_DEFAULTS
+    from dynamic_mobil import (
+        DecisionDebug,
+        IDMConfig,
+        IDMMobilController,
+        LaneChangeDataRecorder,
+        MobilConfig,
+        controller_config_dict,
+    )
 except ImportError:
     # Support `python -m scripts.town04_figure8_autodrive`
     from scripts.carla_bootstrap import import_carla
+    from scripts.config import ALGORITHMS, SCENARIO_DEFAULTS
+    from scripts.dynamic_mobil import (
+        DecisionDebug,
+        IDMConfig,
+        IDMMobilController,
+        LaneChangeDataRecorder,
+        MobilConfig,
+        controller_config_dict,
+    )
 
 
 @dataclass
 class ScenarioConfig:
-    host: str = "127.0.0.1"
-    port: int = 2000
-    tm_port: int = 8000
-    timeout: float = 20.0
-    town: str = "Town04"
-    traffic_count: int = 45
-    radius: float = 240.0
-    duration: float = 300.0
-    fps: float = 20.0
-    seed: int = 7
-    no_rendering: bool = False
-    ego_behavior: str = "aggressive"
-    ego_target_speed: float = 85.0
-    blocker_distance: float = 35.0
-    spectator_follow: bool = True
-    carla_root: Optional[str] = None
+    host: str = SCENARIO_DEFAULTS["host"]
+    port: int = SCENARIO_DEFAULTS["port"]
+    tm_port: int = SCENARIO_DEFAULTS["tm_port"]
+    timeout: float = SCENARIO_DEFAULTS["timeout"]
+    town: str = SCENARIO_DEFAULTS["town"]
+    traffic_count: int = SCENARIO_DEFAULTS["traffic_count"]
+    radius: float = SCENARIO_DEFAULTS["radius"]
+    duration: float = SCENARIO_DEFAULTS["duration"]
+    fps: float = SCENARIO_DEFAULTS["fps"]
+    seed: int = SCENARIO_DEFAULTS["seed"]
+    no_rendering: bool = SCENARIO_DEFAULTS["no_rendering"]
+    algorithm: str = SCENARIO_DEFAULTS["algorithm"]
+    ego_behavior: str = SCENARIO_DEFAULTS["ego_behavior"]
+    ego_target_speed: float = SCENARIO_DEFAULTS["ego_target_speed"]
+    blocker_distance: float = SCENARIO_DEFAULTS["blocker_distance"]
+    spectator_follow: bool = SCENARIO_DEFAULTS["spectator_follow"]
+    carla_root: Optional[str] = SCENARIO_DEFAULTS["carla_root"]
+    record_dir: Optional[str] = SCENARIO_DEFAULTS["record_dir"]
+    run_id: Optional[str] = SCENARIO_DEFAULTS["run_id"]
 
 
 class EgoEventMonitor:
@@ -177,7 +198,11 @@ class Town04Figure8Scenario:
         self.spawned_actors: List = []
         self.traffic_actors: List = []
         self.ego = None
+        self.collision_sensor = None
+        self.collision_events: List[Tuple[float, int, float]] = []
         self.ego_agent = None
+        self.ego_controller: Optional[IDMMobilController] = None
+        self.recorder: Optional[LaneChangeDataRecorder] = None
         self.agent_mode = "tm"
         self.spectator = None
 
@@ -328,6 +353,24 @@ class Town04Figure8Scenario:
                 return actor
         return None
 
+    def _attach_collision_sensor(self) -> None:
+        library = self.world.get_blueprint_library()
+        sensor_bp = library.find("sensor.other.collision")
+        transform = self.carla.Transform(self.carla.Location(x=0.0, y=0.0, z=1.2))
+        self.collision_sensor = self.world.spawn_actor(sensor_bp, transform, attach_to=self.ego)
+        self.spawned_actors.append(self.collision_sensor)
+
+        def _on_collision(event):
+            impulse = event.normal_impulse
+            intensity = math.sqrt(
+                impulse.x * impulse.x + impulse.y * impulse.y + impulse.z * impulse.z
+            )
+            other_id = event.other_actor.id if event.other_actor is not None else -1
+            self.collision_events.append((event.frame, other_id, intensity))
+
+        self.collision_sensor.listen(_on_collision)
+        self._log("attached ego collision sensor")
+
     def _select_ego_spawn(self, spawn_pool: Sequence, center):
         ranked = sorted(spawn_pool, key=lambda sp: self._distance_2d(sp.location, center))
         for transform in ranked:
@@ -444,6 +487,20 @@ class Town04Figure8Scenario:
         self.agent_mode = "tm"
         self._log("ego in TrafficManager mode")
 
+    def _init_mobil_ego(self) -> None:
+        try:
+            self.ego.set_autopilot(False, self.cfg.tm_port)
+        except TypeError:
+            self.ego.set_autopilot(False)
+        idm = IDMConfig(desired_speed_mps=self.cfg.ego_target_speed / 3.6)
+        mobil = MobilConfig(algorithm=self.cfg.algorithm)
+        self.ego_controller = IDMMobilController(self.carla, idm, mobil)
+        self.agent_mode = self.cfg.algorithm
+        self._log(
+            "ego in HFSM+IDM+MOBIL mode, "
+            f"algorithm={self.cfg.algorithm}, params={controller_config_dict(idm, mobil)}"
+        )
+
     def _pick_new_destination(self, source_location):
         candidates = []
         for transform in self.roi_spawn_points:
@@ -489,6 +546,7 @@ class Town04Figure8Scenario:
         if self.ego is None:
             raise RuntimeError("Failed to spawn ego vehicle. Try reducing --traffic-count.")
         self._log(f"spawned ego vehicle #{self.ego.id}")
+        self._attach_collision_sensor()
 
         blocker = self._spawn_blocker_if_possible()
         used_locations = [self.ego.get_location()]
@@ -497,13 +555,26 @@ class Town04Figure8Scenario:
         self._spawn_traffic(self.roi_spawn_points, used_locations)
 
         self.world.tick()
-        if not self._init_behavior_agent():
-            self._init_tm_ego()
+        if self.cfg.algorithm == "carla":
+            if not self._init_behavior_agent():
+                self._init_tm_ego()
+        elif self.cfg.algorithm in ("standard_mobil", "dynamic_mobil"):
+            self._init_mobil_ego()
+        else:
+            raise RuntimeError(f"Unsupported algorithm: {self.cfg.algorithm}")
 
     def run(self) -> None:
         self.connect()
         self.set_sync_mode()
         self.setup_actors()
+        run_id = self.cfg.run_id or f"{self.cfg.algorithm}_seed{self.cfg.seed}"
+        self.recorder = LaneChangeDataRecorder(
+            self.cfg.record_dir,
+            run_id,
+            self.cfg.algorithm,
+            self.cfg.seed,
+            self.cfg.ego_target_speed / 3.6,
+        )
 
         dt = 1.0 / self.cfg.fps
         sim_time = 0.0
@@ -531,10 +602,40 @@ class Town04Figure8Scenario:
                 self.ego.apply_control(control)
 
             alive_traffic = [veh for veh in self.traffic_actors if veh.is_alive]
+            if (
+                self.agent_mode in ("standard_mobil", "dynamic_mobil")
+                and self.ego_controller is not None
+                and self.ego.is_alive
+            ):
+                control, debug = self.ego_controller.update(
+                    sim_time, self.ego, alive_traffic, self.world_map
+                )
+                self.ego.apply_control(control)
+            else:
+                debug = None
+
             self.monitor.update(sim_time, self.ego, alive_traffic, self.world_map)
+            if self.recorder is not None and self.ego.is_alive:
+                if debug is None:
+                    # CARLA built-in mode still gets the same trace/metric pipeline.
+                    debug = DecisionDebug(state=self.agent_mode.upper())
+                self.recorder.record(sim_time, self.ego, alive_traffic, self.world_map, self.carla, debug)
             self._update_spectator()
 
         self._log("scenario finished by duration limit")
+        if self.recorder is not None:
+            summary = self.recorder.finalize()
+            if summary is not None:
+                if self.collision_events:
+                    summary["collision_count"] = len(self.collision_events)
+                    summary["max_collision_impulse"] = max(event[2] for event in self.collision_events)
+                self._log(
+                    "summary: "
+                    f"speed_ratio={summary['speed_keeping_ratio']:.3f}, "
+                    f"lane_changes={summary['lane_change_count']}, "
+                    f"invalid_rate={summary['invalid_lane_change_rate']:.3f}, "
+                    f"max_jerk={summary['ego_max_jerk_mps3']:.2f}"
+                )
 
     def cleanup(self) -> None:
         errors = []
@@ -561,20 +662,33 @@ class Town04Figure8Scenario:
 
 def parse_args() -> ScenarioConfig:
     parser = argparse.ArgumentParser(description="Town04 figure-8 autonomous driving scenario")
-    parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--port", type=int, default=2000)
-    parser.add_argument("--tm-port", type=int, default=8000)
-    parser.add_argument("--timeout", type=float, default=20.0)
-    parser.add_argument("--town", default="Town04")
-    parser.add_argument("--traffic-count", type=int, default=45)
-    parser.add_argument("--radius", type=float, default=240.0)
-    parser.add_argument("--duration", type=float, default=300.0)
-    parser.add_argument("--fps", type=float, default=20.0)
-    parser.add_argument("--seed", type=int, default=7)
-    parser.add_argument("--ego-behavior", choices=["cautious", "normal", "aggressive"], default="aggressive")
-    parser.add_argument("--ego-target-speed", type=float, default=85.0)
-    parser.add_argument("--blocker-distance", type=float, default=35.0)
-    parser.add_argument("--carla-root", default=None)
+    parser.add_argument("--host", default=SCENARIO_DEFAULTS["host"])
+    parser.add_argument("--port", type=int, default=SCENARIO_DEFAULTS["port"])
+    parser.add_argument("--tm-port", type=int, default=SCENARIO_DEFAULTS["tm_port"])
+    parser.add_argument("--timeout", type=float, default=SCENARIO_DEFAULTS["timeout"])
+    parser.add_argument("--town", default=SCENARIO_DEFAULTS["town"])
+    parser.add_argument("--traffic-count", type=int, default=SCENARIO_DEFAULTS["traffic_count"])
+    parser.add_argument("--radius", type=float, default=SCENARIO_DEFAULTS["radius"])
+    parser.add_argument("--duration", type=float, default=SCENARIO_DEFAULTS["duration"])
+    parser.add_argument("--fps", type=float, default=SCENARIO_DEFAULTS["fps"])
+    parser.add_argument("--seed", type=int, default=SCENARIO_DEFAULTS["seed"])
+    parser.add_argument(
+        "--algorithm",
+        choices=ALGORITHMS,
+        default=SCENARIO_DEFAULTS["algorithm"],
+        help="Ego decision algorithm. Use carla for the original BehaviorAgent/TM baseline.",
+    )
+    parser.add_argument(
+        "--ego-behavior",
+        choices=["cautious", "normal", "aggressive"],
+        default=SCENARIO_DEFAULTS["ego_behavior"],
+    )
+    parser.add_argument("--ego-target-speed", type=float, default=SCENARIO_DEFAULTS["ego_target_speed"])
+    parser.add_argument("--blocker-distance", type=float, default=SCENARIO_DEFAULTS["blocker_distance"])
+    parser.add_argument("--carla-root", default=SCENARIO_DEFAULTS["carla_root"])
+    parser.add_argument("--record-dir", default=SCENARIO_DEFAULTS["record_dir"])
+    parser.add_argument("--run-id", default=SCENARIO_DEFAULTS["run_id"])
+    parser.add_argument("--no-record", action="store_true")
     parser.add_argument("--no-rendering", action="store_true")
     parser.add_argument(
         "--no-spectator-follow",
@@ -594,12 +708,15 @@ def parse_args() -> ScenarioConfig:
         duration=args.duration,
         fps=args.fps,
         seed=args.seed,
+        algorithm=args.algorithm,
         no_rendering=args.no_rendering,
         ego_behavior=args.ego_behavior,
         ego_target_speed=args.ego_target_speed,
         blocker_distance=args.blocker_distance,
         spectator_follow=not args.no_spectator_follow,
         carla_root=args.carla_root,
+        record_dir=None if args.no_record else args.record_dir,
+        run_id=args.run_id,
     )
 
 
