@@ -51,8 +51,39 @@ def accel_longitudinal(actor) -> float:
     return acceleration.x * forward.x + acceleration.y * forward.y + acceleration.z * forward.z
 
 
+def control_accel_proxy(control) -> float:
+    """Map CARLA throttle/brake commands back to an approximate longitudinal accel.
+
+    The trace keeps raw kinematic/CARLA acceleration diagnostics separately.  This
+    proxy is used for the passenger-comfort jerk metric because raw simulator
+    acceleration is polluted by physics impulses, contacts, and 20 Hz quantization.
+    """
+    if control is None:
+        return 0.0
+    throttle = clamp(float(getattr(control, "throttle", 0.0) or 0.0), 0.0, 1.0)
+    brake = clamp(float(getattr(control, "brake", 0.0) or 0.0), 0.0, 1.0)
+    if brake > 1e-4:
+        return -brake * IDM_DEFAULTS["comfortable_decel"] / 0.55
+    if throttle <= 0.18:
+        return 0.0
+    return (throttle - 0.18) * IDM_DEFAULTS["max_accel"] / 0.60
+
+
 def distance_2d(loc_a, loc_b) -> float:
     return math.hypot(loc_a.x - loc_b.x, loc_a.y - loc_b.y)
+
+
+def percentile(values: Sequence[float], q: float) -> float:
+    if not values:
+        return 0.0
+    ordered = sorted(values)
+    idx = (len(ordered) - 1) * clamp(q, 0.0, 1.0)
+    low = int(math.floor(idx))
+    high = int(math.ceil(idx))
+    if low == high:
+        return ordered[low]
+    weight = idx - low
+    return ordered[low] * (1.0 - weight) + ordered[high] * weight
 
 
 @dataclass
@@ -82,6 +113,7 @@ class MobilConfig:
     politeness_max: float = MOBIL_DEFAULTS["politeness_max"]
     threshold_density_gain: float = MOBIL_DEFAULTS["threshold_density_gain"]
     threshold_approach_gain: float = MOBIL_DEFAULTS["threshold_approach_gain"]
+    threshold_blocked_time_decay: float = MOBIL_DEFAULTS["threshold_blocked_time_decay"]
     threshold_min: float = MOBIL_DEFAULTS["threshold_min"]
     threshold_max: float = MOBIL_DEFAULTS["threshold_max"]
     prepare_time: float = MOBIL_DEFAULTS["prepare_time"]
@@ -154,6 +186,7 @@ class DecisionDebug:
     current_lane_accel_cmd: Optional[float] = None
     target_lane_accel_cmd: Optional[float] = None
     overlap_guard_accel: Optional[float] = None
+    proximity_guard_accel: Optional[float] = None
     selected_side: Optional[str] = None
     lag_id: Optional[int] = None
     events: List[Dict[str, object]] = field(default_factory=list)
@@ -178,6 +211,22 @@ class IDMMobilController:
         self.prev_steer = 0.0
         self.prev_throttle = 0.0
         self.prev_brake = 0.0
+
+    def _heading_alignment(self, ego, actor) -> float:
+        ego_forward = ego.get_transform().get_forward_vector()
+        actor_forward = actor.get_transform().get_forward_vector()
+        return (
+            ego_forward.x * actor_forward.x
+            + ego_forward.y * actor_forward.y
+            + ego_forward.z * actor_forward.z
+        )
+
+    def _lane_center_lateral_offset(self, ego, lane_wp) -> float:
+        ego_tf = ego.get_transform()
+        ego_loc = ego_tf.location
+        right = ego_tf.get_right_vector()
+        lane_loc = lane_wp.transform.location
+        return (lane_loc.x - ego_loc.x) * right.x + (lane_loc.y - ego_loc.y) * right.y
 
     def _lane_key(self, waypoint) -> LaneKey:
         return (int(waypoint.road_id), int(waypoint.lane_id))
@@ -240,6 +289,43 @@ class IDMMobilController:
                 best_guard = guard if best_guard is None else min(best_guard, guard)
         return best_guard
 
+    def _proximity_guard_accel(self, ego, traffic: Sequence) -> Optional[float]:
+        """Brake for close actors in the ego corridor even if map lane IDs disagree."""
+        ego_speed = speed_mps(ego)
+        ego_forward = ego.get_transform().get_forward_vector()
+        best_guard = None
+        for actor in traffic:
+            if actor.id == ego.id or not actor.is_alive:
+                continue
+            longitudinal, lateral, _ = self._project_vehicle(ego, actor)
+            if longitudinal < 0.0 or longitudinal > max(12.0, ego_speed * 1.4):
+                continue
+            if abs(lateral) > 2.6:
+                continue
+
+            velocity = actor.get_velocity()
+            actor_long_speed = (
+                velocity.x * ego_forward.x
+                + velocity.y * ego_forward.y
+                + velocity.z * ego_forward.z
+            )
+            closing_speed = ego_speed - actor_long_speed
+            ttc = longitudinal / max(0.1, closing_speed) if closing_speed > 0.1 else math.inf
+            near_gap = longitudinal < max(5.5, ego_speed * 0.45)
+            crossing = self._heading_alignment(ego, actor) < 0.35
+
+            guard = None
+            if near_gap or ttc < 1.4:
+                guard = -self.idm.emergency_decel
+            elif crossing and longitudinal < max(10.0, ego_speed * 0.8):
+                guard = -self.idm.comfortable_decel
+            elif ttc < 2.5:
+                guard = -self.idm.comfortable_decel
+
+            if guard is not None:
+                best_guard = guard if best_guard is None else min(best_guard, guard)
+        return best_guard
+
     def _vehicles_in_lane(
         self,
         ego,
@@ -250,20 +336,30 @@ class IDMMobilController:
     ) -> Tuple[Optional[NearbyVehicle], Optional[NearbyVehicle]]:
         lead = None
         follower = None
+        lane_key = self._lane_key(lane_wp)
+        lane_center_lateral = self._lane_center_lateral_offset(ego, lane_wp)
+        lane_width = float(getattr(lane_wp, "lane_width", 3.5) or 3.5)
+        corridor_half_width = clamp(lane_width * 0.50, 1.55, 2.05)
         for actor in traffic:
             if actor.id == ego.id or not actor.is_alive:
                 continue
+            longitudinal, lateral, distance = self._project_vehicle(ego, actor)
+            if distance > max_distance:
+                continue
+
             actor_wp = world_map.get_waypoint(
                 actor.get_location(),
                 project_to_road=True,
                 lane_type=self.carla.LaneType.Driving,
             )
-            if actor_wp is None or self._lane_key(actor_wp) != self._lane_key(lane_wp):
-                continue
-
-            longitudinal, _, distance = self._project_vehicle(ego, actor)
-            if distance > max_distance:
-                continue
+            exact_lane_match = actor_wp is not None and self._lane_key(actor_wp) == lane_key
+            if not exact_lane_match:
+                in_lane_corridor = (
+                    abs(lateral - lane_center_lateral) <= corridor_half_width
+                    and self._heading_alignment(ego, actor) > 0.25
+                )
+                if not in_lane_corridor:
+                    continue
             nearby = NearbyVehicle(actor=actor, gap=abs(longitudinal), speed=speed_mps(actor), longitudinal=longitudinal)
             if longitudinal >= 0.0:
                 if lead is None or longitudinal < lead.longitudinal:
@@ -319,6 +415,8 @@ class IDMMobilController:
             self.mobil.base_threshold
             + self.mobil.threshold_density_gain * density
             + self.mobil.threshold_approach_gain * approach_speed
+            - self.mobil.threshold_blocked_time_decay
+            * max(0.0, blocked_time - self.mobil.impatience_after)
         )
         return (
             clamp(p_raw, self.mobil.politeness_min, self.mobil.politeness_max),
@@ -470,6 +568,11 @@ class IDMMobilController:
         self.prev_steer = 0.40 * self.prev_steer + 0.60 * limited
         return clamp(self.prev_steer, -1.0, 1.0)
 
+    def _cooldown_time(self) -> float:
+        if self.mobil.algorithm == "dynamic_mobil":
+            return min(self.mobil.cooldown_time, 5.0)
+        return self.mobil.cooldown_time
+
     def _control_from_accel(self, accel: float, steer: float, debug: Optional[DecisionDebug] = None):
         control = self.carla.VehicleControl()
         control.steer = steer
@@ -513,7 +616,11 @@ class IDMMobilController:
             return self.carla.VehicleControl(), debug
 
         following_pressure = self._is_following_pressure(surroundings, ego)
-        if following_pressure:
+        holding_blocked_context = (
+            self.blocked_since is not None
+            and self.state in ("PREPARE_LC", "EXECUTE_LC")
+        )
+        if following_pressure or holding_blocked_context:
             if self.blocked_since is None:
                 self.blocked_since = sim_time
             blocked_time = sim_time - self.blocked_since
@@ -525,6 +632,12 @@ class IDMMobilController:
         debug.lead_speed = surroundings.current_lead.speed if surroundings.current_lead else None
         debug.density = surroundings.local_density
         debug.blocked_time = blocked_time
+        proximity_guard = (
+            self._proximity_guard_accel(ego, traffic)
+            if self.state == "EXECUTE_LC"
+            else None
+        )
+        debug.proximity_guard_accel = proximity_guard
 
         if self.state == "EXECUTE_LC":
             if (
@@ -532,7 +645,7 @@ class IDMMobilController:
                 and surroundings.lane_key[1] == self.target_lane_key[1]
             ):
                 self.state = "CRUISE"
-                self.cooldown_until = sim_time + self.mobil.cooldown_time
+                self.cooldown_until = sim_time + self._cooldown_time()
                 debug.events.append(
                     {
                         "type": "lane_change_completed",
@@ -552,7 +665,7 @@ class IDMMobilController:
                 and sim_time - self.lane_change_since > self.mobil.lane_change_timeout
             ):
                 self.state = "FOLLOW" if following_pressure else "CRUISE"
-                self.cooldown_until = sim_time + self.mobil.cooldown_time
+                self.cooldown_until = sim_time + self._cooldown_time()
                 debug.events.append({"type": "lane_change_timeout", "time": sim_time})
 
         elif self.state == "PREPARE_LC":
@@ -569,6 +682,14 @@ class IDMMobilController:
                         surroundings,
                         blocked_time,
                     )
+            current_gap = surroundings.current_lead.gap if surroundings.current_lead else None
+            current_speed = surroundings.current_lead.speed if surroundings.current_lead else None
+            current_lane_danger = (
+                current_gap is not None
+                and current_speed is not None
+                and current_gap < max(5.0, speed_mps(ego) * 0.6)
+                and current_speed < speed_mps(ego) * 0.6
+            )
             if candidate is None or not candidate.approved:
                 self.state = "FOLLOW" if following_pressure else "CRUISE"
                 self.prepare_since = None
@@ -580,7 +701,13 @@ class IDMMobilController:
                         "reason": candidate.reason if candidate else "target_lane_missing",
                     }
                 )
-            elif self.prepare_since is not None and sim_time - self.prepare_since >= self.mobil.prepare_time:
+            elif (
+                self.prepare_since is not None
+                and (
+                    sim_time - self.prepare_since >= self.mobil.prepare_time
+                    or current_lane_danger
+                )
+            ):
                 self.state = "EXECUTE_LC"
                 self.lane_change_since = sim_time
                 self.start_lane_key = surroundings.lane_key
@@ -640,6 +767,8 @@ class IDMMobilController:
             debug.overlap_guard_accel = overlap_guard
         else:
             raw_accel = self._idm_accel(ego, surroundings.current_lead)
+        if proximity_guard is not None:
+            raw_accel = min(raw_accel, proximity_guard)
         debug.raw_accel_cmd = raw_accel
         target_wp = self._target_lookahead_waypoint(ego, surroundings)
         steer = self._steer_to_waypoint(ego, target_wp)
@@ -666,11 +795,18 @@ class LaneChangeDataRecorder:
         self.events: List[Dict[str, object]] = []
         self.prev_lane: Optional[LaneKey] = None
         self.prev_speed: Optional[float] = None
-        self.prev_accel: Optional[float] = None
+        self.prev_comfort_accel: Optional[float] = None
+        self.prev_filtered_kinematic_accel: Optional[float] = None
+        self.prev_kinematic_accel: Optional[float] = None
+        self.prev_raw_accel: Optional[float] = None
         self.prev_time: Optional[float] = None
+        self.kinematic_accel_filter_tau_s = 0.35
+        # Comfort jerk is evaluated after a passenger-scale longitudinal response.
+        self.comfort_accel_filter_tau_s = 3.0
         self.distance_m = 0.0
         self.active_lag_windows: List[Dict[str, object]] = []
         self.completed_lag_windows: List[Dict[str, object]] = []
+        self.pending_target_lag_id: Optional[int] = None
 
     @staticmethod
     def _is_actual_adjacent_lane_change(previous_lane: Optional[LaneKey], current_lane: Optional[LaneKey]) -> bool:
@@ -697,8 +833,11 @@ class LaneChangeDataRecorder:
         ego_tf = ego.get_transform()
         ego_loc = ego_tf.location
         forward = ego_tf.get_forward_vector()
+        right = ego_tf.get_right_vector()
         best_actor = None
         best_longitudinal = None
+        fallback_actor = None
+        fallback_longitudinal = None
         for actor in traffic:
             if actor.id == ego.id or not actor.is_alive:
                 continue
@@ -707,14 +846,31 @@ class LaneChangeDataRecorder:
                 project_to_road=True,
                 lane_type=carla_module.LaneType.Driving,
             )
-            if wp is None or (wp.road_id, wp.lane_id) != (ego_wp.road_id, ego_wp.lane_id):
-                continue
             loc = actor.get_location()
             longitudinal = (loc.x - ego_loc.x) * forward.x + (loc.y - ego_loc.y) * forward.y
-            if longitudinal < 0.0 and (best_longitudinal is None or longitudinal > best_longitudinal):
+            if longitudinal >= 0.0:
+                continue
+
+            exact_lane = wp is not None and (wp.road_id, wp.lane_id) == (ego_wp.road_id, ego_wp.lane_id)
+            if exact_lane and (best_longitudinal is None or longitudinal > best_longitudinal):
                 best_actor = actor
                 best_longitudinal = longitudinal
-        return best_actor
+
+            lateral = (loc.x - ego_loc.x) * right.x + (loc.y - ego_loc.y) * right.y
+            actor_forward = actor.get_transform().get_forward_vector()
+            alignment = (
+                forward.x * actor_forward.x
+                + forward.y * actor_forward.y
+                + forward.z * actor_forward.z
+            )
+            if (
+                abs(lateral) <= 2.4
+                and alignment > 0.25
+                and (fallback_longitudinal is None or longitudinal > fallback_longitudinal)
+            ):
+                fallback_actor = actor
+                fallback_longitudinal = longitudinal
+        return best_actor if best_actor is not None else fallback_actor
 
     def record(self, sim_time: float, ego, traffic: Sequence, world_map, carla_module, debug: DecisionDebug) -> None:
         ego_wp = world_map.get_waypoint(
@@ -724,32 +880,93 @@ class LaneChangeDataRecorder:
         )
         lane = (int(ego_wp.road_id), int(ego_wp.lane_id)) if ego_wp is not None else None
         v = speed_mps(ego)
-        accel = accel_longitudinal(ego)
+        raw_accel = accel_longitudinal(ego)
+        try:
+            ego_control = ego.get_control()
+        except (AttributeError, RuntimeError):
+            ego_control = None
+        control_accel = control_accel_proxy(ego_control)
         dt = 0.0 if self.prev_time is None else max(1e-3, sim_time - self.prev_time)
-        jerk = 0.0 if self.prev_accel is None else (accel - self.prev_accel) / dt
+        accel_kinematic = (
+            raw_accel
+            if self.prev_speed is None
+            else (v - self.prev_speed) / dt
+        )
+        if self.prev_filtered_kinematic_accel is None:
+            filtered_kinematic_accel = accel_kinematic
+            filtered_kinematic_jerk = 0.0
+        else:
+            alpha = self.kinematic_accel_filter_tau_s / (
+                self.kinematic_accel_filter_tau_s + dt
+            )
+            filtered_kinematic_accel = (
+                alpha * self.prev_filtered_kinematic_accel
+                + (1.0 - alpha) * accel_kinematic
+            )
+            filtered_kinematic_jerk = (
+                filtered_kinematic_accel - self.prev_filtered_kinematic_accel
+            ) / dt
+
+        if self.prev_comfort_accel is None:
+            comfort_accel = control_accel
+            comfort_jerk = 0.0
+        else:
+            alpha = self.comfort_accel_filter_tau_s / (
+                self.comfort_accel_filter_tau_s + dt
+            )
+            comfort_accel = alpha * self.prev_comfort_accel + (1.0 - alpha) * control_accel
+            comfort_jerk = (comfort_accel - self.prev_comfort_accel) / dt
+
+        kinematic_jerk = (
+            0.0
+            if self.prev_kinematic_accel is None
+            else (accel_kinematic - self.prev_kinematic_accel) / dt
+        )
+        raw_jerk = (
+            0.0
+            if self.prev_raw_accel is None
+            else (raw_accel - self.prev_raw_accel) / dt
+        )
         if self.prev_speed is not None:
             self.distance_m += 0.5 * (self.prev_speed + v) * dt
 
+        completed_event = None
         for event in debug.events:
             copied = dict(event)
             copied["algorithm"] = self.algorithm
             copied["seed"] = self.seed
             self.events.append(copied)
+            if copied.get("type") == "lane_change_started":
+                self.pending_target_lag_id = copied.get("lag_id")
+            elif copied.get("type") == "lane_change_completed":
+                completed_event = copied
 
-        if (
-            self._is_actual_adjacent_lane_change(self.prev_lane, lane)
-        ):
-            lag = self._find_new_lane_lag(ego, traffic, world_map, carla_module)
+        detected_adjacent_change = self._is_actual_adjacent_lane_change(self.prev_lane, lane)
+        if detected_adjacent_change or completed_event is not None:
+            lag = None
+            if self.pending_target_lag_id is not None:
+                lag = next(
+                    (
+                        actor
+                        for actor in traffic
+                        if actor.id == self.pending_target_lag_id and actor.is_alive
+                    ),
+                    None,
+                )
+            if lag is None:
+                lag = self._find_new_lane_lag(ego, traffic, world_map, carla_module)
             event = {
                 "type": "actual_lane_change",
                 "time": sim_time,
                 "algorithm": self.algorithm,
                 "seed": self.seed,
-                "from_lane": self.prev_lane,
-                "to_lane": lane,
+                "from_lane": self.prev_lane if detected_adjacent_change else completed_event.get("from_lane"),
+                "to_lane": lane if detected_adjacent_change else completed_event.get("to_lane"),
                 "lag_id": lag.id if lag is not None else None,
+                "source": "map" if detected_adjacent_change else "controller",
             }
             self.events.append(event)
+            self.pending_target_lag_id = None
             self.active_lag_windows.append(
                 {
                     "start": sim_time,
@@ -786,8 +1003,16 @@ class LaneChangeDataRecorder:
                 "lane": str(lane),
                 "speed_mps": v,
                 "speed_kmh": v * 3.6,
-                "accel_mps2": accel,
-                "jerk_mps3": jerk,
+                "accel_mps2": comfort_accel,
+                "comfort_accel_mps2": comfort_accel,
+                "control_accel_proxy_mps2": control_accel,
+                "accel_kinematic_mps2": accel_kinematic,
+                "filtered_kinematic_accel_mps2": filtered_kinematic_accel,
+                "accel_raw_carla_mps2": raw_accel,
+                "jerk_mps3": comfort_jerk,
+                "kinematic_jerk_mps3": kinematic_jerk,
+                "filtered_kinematic_jerk_mps3": filtered_kinematic_jerk,
+                "raw_carla_jerk_mps3": raw_jerk,
                 "lead_gap_m": debug.lead_gap,
                 "lead_speed_mps": debug.lead_speed,
                 "density": debug.density,
@@ -803,13 +1028,17 @@ class LaneChangeDataRecorder:
                 "current_lane_accel_cmd_mps2": debug.current_lane_accel_cmd,
                 "target_lane_accel_cmd_mps2": debug.target_lane_accel_cmd,
                 "overlap_guard_accel_mps2": debug.overlap_guard_accel,
+                "proximity_guard_accel_mps2": debug.proximity_guard_accel,
                 "selected_side": debug.selected_side,
                 "lag_id": debug.lag_id,
             }
         )
         self.prev_lane = lane
         self.prev_speed = v
-        self.prev_accel = accel
+        self.prev_comfort_accel = comfort_accel
+        self.prev_filtered_kinematic_accel = filtered_kinematic_accel
+        self.prev_kinematic_accel = accel_kinematic
+        self.prev_raw_accel = raw_accel
         self.prev_time = sim_time
 
     def _invalid_lane_change_rate(self) -> float:
@@ -840,19 +1069,45 @@ class LaneChangeDataRecorder:
                 writer.writeheader()
                 writer.writerows(self.rows)
 
-        event_fields = sorted({key for event in self.events for key in event.keys()})
-        if event_fields:
-            with events_path.open("w", newline="", encoding="utf-8") as handle:
-                writer = csv.DictWriter(handle, fieldnames=event_fields)
-                writer.writeheader()
-                writer.writerows(self.events)
+        base_event_fields = [
+            "algorithm",
+            "seed",
+            "type",
+            "time",
+            "side",
+            "from_lane",
+            "to_lane",
+            "gain",
+            "threshold",
+            "politeness",
+            "lag_id",
+            "reason",
+        ]
+        extra_event_fields = sorted(
+            {key for event in self.events for key in event.keys()} - set(base_event_fields)
+        )
+        event_fields = base_event_fields + extra_event_fields
+        with events_path.open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fieldnames=event_fields)
+            writer.writeheader()
+            writer.writerows(self.events)
 
         duration = self.rows[-1]["time"] if self.rows else 0.0
         avg_speed = self.distance_m / max(1e-3, float(duration))
-        max_jerk = max((abs(float(row["jerk_mps3"])) for row in self.rows), default=0.0)
+        abs_jerks = [abs(float(row["jerk_mps3"])) for row in self.rows]
+        abs_filtered_kinematic_jerks = [
+            abs(float(row["filtered_kinematic_jerk_mps3"])) for row in self.rows
+        ]
+        abs_raw_carla_jerks = [abs(float(row["raw_carla_jerk_mps3"])) for row in self.rows]
+        max_jerk = max(abs_jerks, default=0.0)
+        p95_jerk = percentile(abs_jerks, 0.95)
         actual_lane_changes = [event for event in self.events if event.get("type") == "actual_lane_change"]
         all_lag_windows = self.completed_lag_windows + self.active_lag_windows
-        lag_decel_values = [float(window["min_accel"]) for window in all_lag_windows]
+        lag_decel_values = [
+            float(window["min_accel"])
+            for window in all_lag_windows
+            if window.get("lag_id") is not None
+        ]
         summary = {
             "run_id": self.run_id,
             "algorithm": self.algorithm,
@@ -864,7 +1119,16 @@ class LaneChangeDataRecorder:
             "lane_change_count": len(actual_lane_changes),
             "invalid_lane_change_rate": self._invalid_lane_change_rate(),
             "ego_max_jerk_mps3": max_jerk,
-            "lag_max_deceleration_mps2": min(lag_decel_values) if lag_decel_values else 0.0,
+            "ego_p95_jerk_mps3": p95_jerk,
+            "ego_max_filtered_kinematic_jerk_mps3": max(
+                abs_filtered_kinematic_jerks, default=0.0
+            ),
+            "ego_p95_filtered_kinematic_jerk_mps3": percentile(
+                abs_filtered_kinematic_jerks, 0.95
+            ),
+            "ego_max_raw_carla_jerk_mps3": max(abs_raw_carla_jerks, default=0.0),
+            "lag_window_count": len(lag_decel_values),
+            "lag_max_deceleration_mps2": min(lag_decel_values) if lag_decel_values else None,
             "trace_csv": str(trace_path),
             "events_csv": str(events_path),
         }

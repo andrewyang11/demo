@@ -3,25 +3,51 @@
 from __future__ import annotations
 
 import argparse
+import json
+import re
 import subprocess
 import sys
 from pathlib import Path
 
 try:
-    from config import ALGORITHMS, BATCH_DEFAULTS, SCENARIO_DEFAULTS, preset
+    from config import ALGORITHMS, BATCH_DEFAULTS, EXPERIMENT_PRESETS, SCENARIO_DEFAULTS, preset
 except ImportError:
-    from scripts.config import ALGORITHMS, BATCH_DEFAULTS, SCENARIO_DEFAULTS, preset
+    from scripts.config import ALGORITHMS, BATCH_DEFAULTS, EXPERIMENT_PRESETS, SCENARIO_DEFAULTS, preset
 
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Batch runner for Town04 lane-change experiments")
     parser.add_argument(
         "--preset",
-        choices=["smoke", "debug", "paper", "golden_case"],
-        default=None,
-        help="Load a predefined experiment profile from scripts/config.py.",
+        choices=sorted(EXPERIMENT_PRESETS),
+        default=BATCH_DEFAULTS.get("preset"),
+        help="Load a predefined experiment profile from scripts/config.py. Defaults to BATCH_DEFAULTS['preset'].",
     )
     parser.add_argument("--seeds", default=None, help="Seed list, for example 1-10 or 1,2,11")
+    parser.add_argument(
+        "--seed-start",
+        type=int,
+        default=None,
+        help="First seed for target-lag mode.",
+    )
+    parser.add_argument(
+        "--target-lag-windows",
+        type=int,
+        default=None,
+        help="Run each algorithm until this many effective lag windows are recorded. 0 disables.",
+    )
+    parser.add_argument(
+        "--resume-existing",
+        action="store_true",
+        default=None,
+        help="Resume target-lag mode from existing summaries in record-dir.",
+    )
+    parser.add_argument(
+        "--no-resume-existing",
+        action="store_false",
+        dest="resume_existing",
+        help="Ignore existing summaries and rerun from seed-start.",
+    )
     parser.add_argument(
         "--algorithms",
         default=None,
@@ -61,12 +87,192 @@ def expand_seeds(seed_spec: str):
     return seeds
 
 
+def build_command(cfg, record_dir: Path, algorithm: str, seed: int, run_id: str):
+    command = [
+        sys.executable,
+        str(Path(__file__).with_name("town04_figure8_autodrive.py")),
+        "--host",
+        str(cfg["host"]),
+        "--port",
+        str(cfg["port"]),
+        "--tm-port",
+        str(cfg["tm_port"]),
+        "--town",
+        str(cfg["town"]),
+        "--algorithm",
+        algorithm,
+        "--seed",
+        str(seed),
+        "--traffic-count",
+        str(cfg["traffic_count"]),
+        "--duration",
+        str(cfg["duration"]),
+        "--fps",
+        str(cfg["fps"]),
+        "--ego-target-speed",
+        str(cfg["ego_target_speed"]),
+        "--blocker-distance",
+        str(cfg["blocker_distance"]),
+        "--record-dir",
+        str(record_dir),
+        "--run-id",
+        run_id,
+    ]
+    if cfg["carla_root"]:
+        command.extend(["--carla-root", str(cfg["carla_root"])])
+    if cfg["no_rendering"]:
+        command.append("--no-rendering")
+    if not cfg["spectator_follow"]:
+        command.append("--no-spectator-follow")
+    return command
+
+
+def load_summary_lag_count(record_dir: Path, run_id: str) -> int:
+    summary_path = record_dir / f"{run_id}_summary.json"
+    if not summary_path.exists():
+        raise RuntimeError(f"summary missing after run: {summary_path}")
+    with summary_path.open("r", encoding="utf-8") as handle:
+        summary = json.load(handle)
+    return int(summary.get("lag_window_count") or 0)
+
+
+def load_summary(path: Path):
+    with path.open("r", encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def truthy(value) -> bool:
+    if isinstance(value, bool):
+        return value
+    if value is None:
+        return False
+    return str(value).strip().lower() in ("1", "true", "yes", "y", "on")
+
+
+def existing_run_ids(record_dir: Path):
+    return {path.stem[: -len("_summary")] for path in record_dir.glob("*_summary.json")}
+
+
+def scan_existing_lag_counts(record_dir: Path, algorithms):
+    lag_counts = {algorithm: 0 for algorithm in algorithms}
+    seed_pattern = re.compile(r"^(?P<algorithm>.+)_seed(?P<seed>-?\d+)_summary$")
+    highest_seed = None
+    seen_runs = set()
+    for path in sorted(record_dir.glob("*_summary.json")):
+        match = seed_pattern.match(path.stem)
+        if not match:
+            continue
+        algorithm = match.group("algorithm")
+        if algorithm not in lag_counts:
+            continue
+        seed = int(match.group("seed"))
+        summary = load_summary(path)
+        lag_counts[algorithm] += int(summary.get("lag_window_count") or 0)
+        seen_runs.add(f"{algorithm}_seed{seed}")
+        if highest_seed is None or seed > highest_seed:
+            highest_seed = seed
+    return lag_counts, seen_runs, highest_seed
+
+
+def run_experiment(cfg, record_dir: Path, algorithm: str, seed: int):
+    run_id = f"{algorithm}_seed{seed}"
+    command = build_command(cfg, record_dir, algorithm, seed, run_id)
+    print(f"[batch] running {run_id}", flush=True)
+    completed = subprocess.run(command, check=False)
+    return run_id, completed.returncode
+
+
+def run_fixed_seed_batch(cfg, record_dir: Path, algorithms, seeds, continue_on_error: bool):
+    failures = []
+    for seed in seeds:
+        for algorithm in algorithms:
+            run_id, returncode = run_experiment(cfg, record_dir, algorithm, seed)
+            if returncode != 0:
+                failures.append((run_id, returncode))
+                print(f"[batch] failed {run_id}, returncode={returncode}", flush=True)
+                if not continue_on_error:
+                    return returncode
+
+    if failures:
+        print("[batch] failures:", failures, flush=True)
+        return 1
+    print("[batch] all runs completed", flush=True)
+    return 0
+
+
+def run_target_lag_batch(cfg, record_dir: Path, algorithms, continue_on_error: bool):
+    target = int(cfg["target_lag_windows"])
+    seed_start = int(cfg["seed_start"])
+    seed = seed_start
+    resume_existing = truthy(cfg.get("resume_existing"))
+    if resume_existing:
+        lag_counts, seen_runs, highest_seed = scan_existing_lag_counts(record_dir, algorithms)
+    else:
+        lag_counts = {algorithm: 0 for algorithm in algorithms}
+        seen_runs = set()
+        highest_seed = None
+    completed_algorithms = {
+        algorithm for algorithm, count in lag_counts.items() if count >= target
+    }
+    failures = []
+
+    print(
+        "[batch] target-lag mode: target_lag_windows={}, seed_start={}, resume_existing={}, algorithms={}".format(
+            target, seed_start, resume_existing, algorithms
+        ),
+        flush=True,
+    )
+    if resume_existing:
+        print(
+            f"[batch] resumed lag_counts={lag_counts}, highest_seed={highest_seed}, completed={sorted(completed_algorithms)}",
+            flush=True,
+        )
+    while len(completed_algorithms) < len(algorithms):
+        active = [algorithm for algorithm in algorithms if algorithm not in completed_algorithms]
+        print(f"[batch] seed {seed}, active={active}, lag_counts={lag_counts}", flush=True)
+        for algorithm in active:
+            candidate_run_id = f"{algorithm}_seed{seed}"
+            if resume_existing and candidate_run_id in seen_runs:
+                print(f"[batch] skipping existing {candidate_run_id}", flush=True)
+                continue
+            run_id, returncode = run_experiment(cfg, record_dir, algorithm, seed)
+            if returncode != 0:
+                failures.append((run_id, returncode))
+                print(f"[batch] failed {run_id}, returncode={returncode}", flush=True)
+                if not continue_on_error:
+                    return returncode
+                continue
+
+            lag_added = load_summary_lag_count(record_dir, run_id)
+            lag_counts[algorithm] += lag_added
+            seen_runs.add(run_id)
+            print(
+                "[batch] {} added {} lag windows, total={}/{}".format(
+                    run_id, lag_added, lag_counts[algorithm], target
+                ),
+                flush=True,
+            )
+            if lag_counts[algorithm] >= target:
+                completed_algorithms.add(algorithm)
+                print(f"[batch] reached target: {algorithm}", flush=True)
+        seed += 1
+
+    if failures:
+        print("[batch] completed target with failures:", failures, flush=True)
+        return 1
+    print(f"[batch] target reached for all algorithms: {lag_counts}", flush=True)
+    return 0
+
+
 def main() -> int:
     args = parse_args()
     cfg = {}
     if args.preset:
         cfg.update(preset(args.preset))
     cfg.setdefault("seeds", BATCH_DEFAULTS["seeds"])
+    cfg.setdefault("seed_start", BATCH_DEFAULTS.get("seed_start", 1))
+    cfg.setdefault("target_lag_windows", BATCH_DEFAULTS.get("target_lag_windows", 0))
+    cfg.setdefault("resume_existing", BATCH_DEFAULTS.get("resume_existing", True))
     cfg.setdefault("algorithms", BATCH_DEFAULTS["algorithms"])
     cfg.setdefault("record_dir", BATCH_DEFAULTS["record_dir"])
     cfg.setdefault("town", SCENARIO_DEFAULTS["town"])
@@ -84,6 +290,9 @@ def main() -> int:
 
     for key in (
         "seeds",
+        "seed_start",
+        "target_lag_windows",
+        "resume_existing",
         "algorithms",
         "record_dir",
         "town",
@@ -115,60 +324,10 @@ def main() -> int:
     record_dir = Path(str(cfg["record_dir"]))
     record_dir.mkdir(parents=True, exist_ok=True)
 
-    failures = []
-    for seed in seeds:
-        for algorithm in algorithms:
-            run_id = f"{algorithm}_seed{seed}"
-            command = [
-                sys.executable,
-                str(Path(__file__).with_name("town04_figure8_autodrive.py")),
-                "--host",
-                str(cfg["host"]),
-                "--port",
-                str(cfg["port"]),
-                "--tm-port",
-                str(cfg["tm_port"]),
-                "--town",
-                str(cfg["town"]),
-                "--algorithm",
-                algorithm,
-                "--seed",
-                str(seed),
-                "--traffic-count",
-                str(cfg["traffic_count"]),
-                "--duration",
-                str(cfg["duration"]),
-                "--fps",
-                str(cfg["fps"]),
-                "--ego-target-speed",
-                str(cfg["ego_target_speed"]),
-                "--blocker-distance",
-                str(cfg["blocker_distance"]),
-                "--record-dir",
-                str(record_dir),
-                "--run-id",
-                run_id,
-            ]
-            if cfg["carla_root"]:
-                command.extend(["--carla-root", str(cfg["carla_root"])])
-            if cfg["no_rendering"]:
-                command.append("--no-rendering")
-            if not cfg["spectator_follow"]:
-                command.append("--no-spectator-follow")
-
-            print(f"[batch] running {run_id}", flush=True)
-            completed = subprocess.run(command, check=False)
-            if completed.returncode != 0:
-                failures.append((run_id, completed.returncode))
-                print(f"[batch] failed {run_id}, returncode={completed.returncode}", flush=True)
-                if not args.continue_on_error:
-                    return completed.returncode
-
-    if failures:
-        print("[batch] failures:", failures, flush=True)
-        return 1
-    print("[batch] all runs completed", flush=True)
-    return 0
+    target_lag_windows = int(cfg.get("target_lag_windows") or 0)
+    if target_lag_windows > 0:
+        return run_target_lag_batch(cfg, record_dir, algorithms, args.continue_on_error)
+    return run_fixed_seed_batch(cfg, record_dir, algorithms, seeds, args.continue_on_error)
 
 
 if __name__ == "__main__":

@@ -53,15 +53,16 @@ MOBIL_DEFAULTS = {
     "impatience_after": 10.0,
     "politeness_density_gain": 0.12,
     "politeness_time_decay": 0.02,
-    "politeness_min": 0.15,
+    "politeness_min": 0.05,
     "politeness_max": 0.80,
     "threshold_density_gain": 0.45,
     "threshold_approach_gain": 0.08,
-    "threshold_min": 0.15,
+    "threshold_blocked_time_decay": 0.025,
+    "threshold_min": 0.20,
     "threshold_max": 1.50,
     "prepare_time": 0.8,
     "cooldown_time": 5.0,
-    "lane_change_timeout": 5.0,
+    "lane_change_timeout": 7.0,
     "lookahead_min": 8.0,
     "lookahead_max": 28.0,
     "steering_gain": 1.35,
@@ -69,10 +70,14 @@ MOBIL_DEFAULTS = {
 
 
 BATCH_DEFAULTS = {
+    "preset": "paper",
     "seeds": "1-10",
+    "seed_start": 1,
+    "target_lag_windows": 50,
+    "resume_existing": True,
     "algorithms": ",".join(ALGORITHMS),
-    "record_dir": "outputs/runs",
-    "analysis_dir": "outputs/analysis",
+    "record_dir": "outputs/runs_v13",
+    "analysis_dir": "outputs/analysis_v13",
 }
 
 

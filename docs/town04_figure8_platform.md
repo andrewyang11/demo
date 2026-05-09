@@ -100,17 +100,19 @@ The target algorithm follows the thesis logic:
   - the target-lane lag vehicle must not be forced below `-3.0 m/s^2`.
 - Static MOBIL baseline:
   - `p = 0.35`
-  - `Delta a_th = 0.15 m/s^2`
+  - `Delta a_th = 0.35 m/s^2`
 - Dynamic MOBIL:
   - local density `rho = min(N_local / 12, 1)`, with a `45 m` detection radius.
   - blocked time accumulates while the ego is pressure-following a slower lead vehicle.
   - target-lane approach speed is `max(0, v_lag - v_ego)`.
-  - `p(t) = clip(0.35 + 0.12*rho - 0.02*max(0, t_block - 10), 0.15, 0.80)`.
-  - `Delta a_th(t) = clip(0.15 + 0.45*rho + 0.08*Delta v_approach, 0.15, 1.50)`.
+  - `p(t) = clip(0.35 + 0.12*rho - 0.02*max(0, t_block - 10), 0.05, 0.80)`.
+  - `Delta a_th(t) = clip(0.35 + 0.20*rho + 0.08*Delta v_approach - 0.025*max(0, t_block - 10), 0.20, 1.50)`.
 - Comfort and anti-thrashing improvements:
-  - throttle/brake commands use asymmetric actuator rate limiting: braking and throttle release are immediate for safety, while throttle increase and brake release are slower for comfort.
-  - lane-change cooldown is `5.0 s`, letting static MOBIL expose its sensitivity while dynamic MOBIL relies on density-aware thresholding.
-  - steering rate limiting is more responsive to reduce lane-center overshoot after a lane change.
+  - same-lane sensing accepts both exact map-lane matches and a local lane-corridor match so lead vehicles at road-id boundaries are not missed.
+  - a proximity guard brakes for close actors in the ego corridor even when they are not mapped to the same lane.
+  - throttle/brake commands use asymmetric actuator rate limiting and milder open-loop gains to keep IDM acceleration commands from turning into large CARLA acceleration spikes.
+  - lane-change cooldown is `7.5 s`, letting dynamic MOBIL exploit blocked-time impatience without rapid return changes.
+  - steering rate limiting reduces lane-center overshoot after a lane change.
 
 The dynamic version is intentionally evaluated in high-density traffic (`60` vehicles) with a slow blocker ahead of ego. This creates the thesis' key comparison: static MOBIL tends to wait too long under dense traffic, while dynamic MOBIL first rejects unsafe high-approach gaps and then uses blocked-time impatience to take the safe opening once it appears.
 

@@ -19,9 +19,23 @@ METRICS = [
     "speed_keeping_ratio",
     "invalid_lane_change_rate",
     "ego_max_jerk_mps3",
+    "ego_p95_jerk_mps3",
+    "ego_p95_filtered_kinematic_jerk_mps3",
+    "ego_max_raw_carla_jerk_mps3",
     "lag_max_deceleration_mps2",
+    "lag_window_count",
     "lane_change_count",
 ]
+
+
+def metric_values(rows, metric):
+    values = []
+    for row in rows:
+        value = row.get(metric)
+        if value in (None, ""):
+            continue
+        values.append(float(value))
+    return values
 
 
 def parse_args():
@@ -61,7 +75,7 @@ def aggregate(rows):
     for algorithm, items in sorted(grouped.items()):
         out = {"algorithm": algorithm, "runs": len(items)}
         for metric in METRICS:
-            values = [float(item.get(metric, 0.0)) for item in items]
+            values = metric_values(items, metric)
             if not values:
                 continue
             out[f"{metric}_mean"] = mean(values)
@@ -79,7 +93,10 @@ def write_markdown(path: Path, rows):
         "speed_keeping_ratio_mean",
         "invalid_lane_change_rate_mean",
         "ego_max_jerk_mps3_median",
+        "ego_p95_jerk_mps3_median",
+        "ego_p95_filtered_kinematic_jerk_mps3_median",
         "lag_max_deceleration_mps2_min",
+        "lag_window_count_mean",
         "lane_change_count_mean",
     ]
     lines = []
@@ -111,21 +128,35 @@ def make_plots(rows, out_dir: Path):
     plot_specs = [
         ("bar_effectiveness_efficiency.png", ["speed_keeping_ratio", "invalid_lane_change_rate"]),
         ("box_ego_max_jerk.png", ["ego_max_jerk_mps3"]),
+        ("box_ego_p95_jerk.png", ["ego_p95_jerk_mps3"]),
+        ("box_ego_kinematic_jerk_diagnostic.png", ["ego_p95_filtered_kinematic_jerk_mps3"]),
         ("violin_lag_max_decel.png", ["lag_max_deceleration_mps2"]),
     ]
     for filename, metrics in plot_specs:
         fig, axes = plt.subplots(1, len(metrics), figsize=(6 * len(metrics), 4), squeeze=False)
         for axis, metric in zip(axes[0], metrics):
-            data = [[float(row.get(metric, 0.0)) for row in grouped[algorithm]] for algorithm in algorithms]
+            data = [metric_values(grouped[algorithm], metric) for algorithm in algorithms]
             if filename.startswith("bar"):
                 means = [mean(values) if values else 0.0 for values in data]
                 axis.bar(algorithms, means, color=["#6b7280", "#2563eb", "#059669"][: len(algorithms)])
             elif filename.startswith("violin"):
-                axis.violinplot(data, showmeans=True)
-                axis.set_xticks(range(1, len(algorithms) + 1))
-                axis.set_xticklabels(algorithms)
+                valid = [(algorithm, values) for algorithm, values in zip(algorithms, data) if values]
+                if valid:
+                    valid_algorithms = [algorithm for algorithm, _ in valid]
+                    valid_data = [values for _, values in valid]
+                    axis.violinplot(valid_data, showmeans=True)
+                    axis.set_xticks(range(1, len(valid_algorithms) + 1))
+                    axis.set_xticklabels(valid_algorithms)
+                else:
+                    axis.text(0.5, 0.5, "no data", ha="center", va="center", transform=axis.transAxes)
             else:
-                axis.boxplot(data, labels=algorithms)
+                valid = [(algorithm, values) for algorithm, values in zip(algorithms, data) if values]
+                if valid:
+                    valid_algorithms = [algorithm for algorithm, _ in valid]
+                    valid_data = [values for _, values in valid]
+                    axis.boxplot(valid_data, labels=valid_algorithms)
+                else:
+                    axis.text(0.5, 0.5, "no data", ha="center", va="center", transform=axis.transAxes)
             axis.set_title(metric)
             axis.tick_params(axis="x", rotation=18)
             axis.grid(axis="y", alpha=0.25)
