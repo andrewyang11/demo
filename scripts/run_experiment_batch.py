@@ -60,6 +60,37 @@ def parse_args():
     parser.add_argument("--fps", type=float, default=None)
     parser.add_argument("--ego-target-speed", type=float, default=None)
     parser.add_argument("--blocker-distance", type=float, default=None)
+    parser.add_argument("--traffic-spawn-spacing", type=float, default=None)
+    parser.add_argument("--traffic-spawn-min-gap", type=float, default=None)
+    parser.add_argument("--traffic-follow-distance-min", type=float, default=None)
+    parser.add_argument("--traffic-follow-distance-max", type=float, default=None)
+    parser.add_argument("--traffic-speed-diff-min", type=float, default=None)
+    parser.add_argument("--traffic-speed-diff-max", type=float, default=None)
+    parser.add_argument("--blocker-speed-diff", type=float, default=None)
+    parser.add_argument("--traffic-control-mode", choices=["idm", "tm"], default=None)
+    parser.add_argument("--traffic-idm-time-headway", type=float, default=None)
+    parser.add_argument("--traffic-idm-min-gap", type=float, default=None)
+    parser.add_argument("--traffic-idm-max-accel", type=float, default=None)
+    parser.add_argument("--traffic-idm-comfortable-decel", type=float, default=None)
+    parser.add_argument("--traffic-idm-emergency-decel", type=float, default=None)
+    parser.add_argument("--traffic-idm-update-hz", type=float, default=None)
+    parser.add_argument("--traffic-perception-distance", type=float, default=None)
+    parser.add_argument("--traffic-path-step", type=float, default=None)
+    parser.add_argument("--traffic-lookahead-min", type=float, default=None)
+    parser.add_argument("--traffic-lookahead-max", type=float, default=None)
+    parser.add_argument("--traffic-steering-gain", type=float, default=None)
+    parser.add_argument("--traffic-no-carla-pid", action="store_false", dest="traffic_use_carla_pid", default=None)
+    parser.add_argument("--roi-recycle-margin", type=float, default=None)
+    parser.add_argument("--support-traffic", action="store_true", dest="support_traffic_enabled", default=None)
+    parser.add_argument("--no-support-traffic", action="store_false", dest="support_traffic_enabled", default=None)
+    parser.add_argument("--support-observation-range", type=float, default=None)
+    parser.add_argument("--support-min-observed-vehicles", type=int, default=None)
+    parser.add_argument("--support-cooldown-time", type=float, default=None)
+    parser.add_argument("--support-front-distance", type=float, default=None)
+    parser.add_argument("--support-front-speed-diff", type=float, default=None)
+    parser.add_argument("--support-adjacent-rear-gap-factor", type=float, default=None)
+    parser.add_argument("--support-safe-distance-per-kmh", type=float, default=None)
+    parser.add_argument("--support-max-actors", type=int, default=None)
     parser.add_argument("--carla-root", default=None)
     parser.add_argument("--host", default=None)
     parser.add_argument("--port", type=int, default=None)
@@ -113,6 +144,62 @@ def build_command(cfg, record_dir: Path, algorithm: str, seed: int, run_id: str)
         str(cfg["ego_target_speed"]),
         "--blocker-distance",
         str(cfg["blocker_distance"]),
+        "--traffic-spawn-spacing",
+        str(cfg["traffic_spawn_spacing"]),
+        "--traffic-spawn-min-gap",
+        str(cfg["traffic_spawn_min_gap"]),
+        "--traffic-follow-distance-min",
+        str(cfg["traffic_follow_distance_min"]),
+        "--traffic-follow-distance-max",
+        str(cfg["traffic_follow_distance_max"]),
+        "--traffic-speed-diff-min",
+        str(cfg["traffic_speed_diff_min"]),
+        "--traffic-speed-diff-max",
+        str(cfg["traffic_speed_diff_max"]),
+        "--blocker-speed-diff",
+        str(cfg["blocker_speed_diff"]),
+        "--traffic-control-mode",
+        str(cfg["traffic_control_mode"]),
+        "--traffic-idm-time-headway",
+        str(cfg["traffic_idm_time_headway"]),
+        "--traffic-idm-min-gap",
+        str(cfg["traffic_idm_min_gap"]),
+        "--traffic-idm-max-accel",
+        str(cfg["traffic_idm_max_accel"]),
+        "--traffic-idm-comfortable-decel",
+        str(cfg["traffic_idm_comfortable_decel"]),
+        "--traffic-idm-emergency-decel",
+        str(cfg["traffic_idm_emergency_decel"]),
+        "--traffic-idm-update-hz",
+        str(cfg["traffic_idm_update_hz"]),
+        "--traffic-perception-distance",
+        str(cfg["traffic_perception_distance"]),
+        "--traffic-path-step",
+        str(cfg["traffic_path_step"]),
+        "--traffic-lookahead-min",
+        str(cfg["traffic_lookahead_min"]),
+        "--traffic-lookahead-max",
+        str(cfg["traffic_lookahead_max"]),
+        "--traffic-steering-gain",
+        str(cfg["traffic_steering_gain"]),
+        "--roi-recycle-margin",
+        str(cfg["roi_recycle_margin"]),
+        "--support-observation-range",
+        str(cfg["support_observation_range"]),
+        "--support-min-observed-vehicles",
+        str(cfg["support_min_observed_vehicles"]),
+        "--support-cooldown-time",
+        str(cfg["support_cooldown_time"]),
+        "--support-front-distance",
+        str(cfg["support_front_distance"]),
+        "--support-front-speed-diff",
+        str(cfg["support_front_speed_diff"]),
+        "--support-adjacent-rear-gap-factor",
+        str(cfg["support_adjacent_rear_gap_factor"]),
+        "--support-safe-distance-per-kmh",
+        str(cfg["support_safe_distance_per_kmh"]),
+        "--support-max-actors",
+        str(cfg["support_max_actors"]),
         "--record-dir",
         str(record_dir),
         "--run-id",
@@ -124,6 +211,10 @@ def build_command(cfg, record_dir: Path, algorithm: str, seed: int, run_id: str)
         command.append("--no-rendering")
     if not cfg["spectator_follow"]:
         command.append("--no-spectator-follow")
+    if not cfg["traffic_use_carla_pid"]:
+        command.append("--traffic-no-carla-pid")
+    if not cfg["support_traffic_enabled"]:
+        command.append("--no-support-traffic")
     return command
 
 
@@ -281,6 +372,36 @@ def main() -> int:
     cfg.setdefault("fps", SCENARIO_DEFAULTS["fps"])
     cfg.setdefault("ego_target_speed", SCENARIO_DEFAULTS["ego_target_speed"])
     cfg.setdefault("blocker_distance", SCENARIO_DEFAULTS["blocker_distance"])
+    cfg.setdefault("traffic_spawn_spacing", SCENARIO_DEFAULTS["traffic_spawn_spacing"])
+    cfg.setdefault("traffic_spawn_min_gap", SCENARIO_DEFAULTS["traffic_spawn_min_gap"])
+    cfg.setdefault("traffic_follow_distance_min", SCENARIO_DEFAULTS["traffic_follow_distance_min"])
+    cfg.setdefault("traffic_follow_distance_max", SCENARIO_DEFAULTS["traffic_follow_distance_max"])
+    cfg.setdefault("traffic_speed_diff_min", SCENARIO_DEFAULTS["traffic_speed_diff_min"])
+    cfg.setdefault("traffic_speed_diff_max", SCENARIO_DEFAULTS["traffic_speed_diff_max"])
+    cfg.setdefault("blocker_speed_diff", SCENARIO_DEFAULTS["blocker_speed_diff"])
+    cfg.setdefault("traffic_control_mode", SCENARIO_DEFAULTS["traffic_control_mode"])
+    cfg.setdefault("traffic_idm_time_headway", SCENARIO_DEFAULTS["traffic_idm_time_headway"])
+    cfg.setdefault("traffic_idm_min_gap", SCENARIO_DEFAULTS["traffic_idm_min_gap"])
+    cfg.setdefault("traffic_idm_max_accel", SCENARIO_DEFAULTS["traffic_idm_max_accel"])
+    cfg.setdefault("traffic_idm_comfortable_decel", SCENARIO_DEFAULTS["traffic_idm_comfortable_decel"])
+    cfg.setdefault("traffic_idm_emergency_decel", SCENARIO_DEFAULTS["traffic_idm_emergency_decel"])
+    cfg.setdefault("traffic_idm_update_hz", SCENARIO_DEFAULTS["traffic_idm_update_hz"])
+    cfg.setdefault("traffic_perception_distance", SCENARIO_DEFAULTS["traffic_perception_distance"])
+    cfg.setdefault("traffic_path_step", SCENARIO_DEFAULTS["traffic_path_step"])
+    cfg.setdefault("traffic_lookahead_min", SCENARIO_DEFAULTS["traffic_lookahead_min"])
+    cfg.setdefault("traffic_lookahead_max", SCENARIO_DEFAULTS["traffic_lookahead_max"])
+    cfg.setdefault("traffic_steering_gain", SCENARIO_DEFAULTS["traffic_steering_gain"])
+    cfg.setdefault("traffic_use_carla_pid", SCENARIO_DEFAULTS["traffic_use_carla_pid"])
+    cfg.setdefault("roi_recycle_margin", SCENARIO_DEFAULTS["roi_recycle_margin"])
+    cfg.setdefault("support_traffic_enabled", SCENARIO_DEFAULTS["support_traffic_enabled"])
+    cfg.setdefault("support_observation_range", SCENARIO_DEFAULTS["support_observation_range"])
+    cfg.setdefault("support_min_observed_vehicles", SCENARIO_DEFAULTS["support_min_observed_vehicles"])
+    cfg.setdefault("support_cooldown_time", SCENARIO_DEFAULTS["support_cooldown_time"])
+    cfg.setdefault("support_front_distance", SCENARIO_DEFAULTS["support_front_distance"])
+    cfg.setdefault("support_front_speed_diff", SCENARIO_DEFAULTS["support_front_speed_diff"])
+    cfg.setdefault("support_adjacent_rear_gap_factor", SCENARIO_DEFAULTS["support_adjacent_rear_gap_factor"])
+    cfg.setdefault("support_safe_distance_per_kmh", SCENARIO_DEFAULTS["support_safe_distance_per_kmh"])
+    cfg.setdefault("support_max_actors", SCENARIO_DEFAULTS["support_max_actors"])
     cfg.setdefault("carla_root", SCENARIO_DEFAULTS["carla_root"])
     cfg.setdefault("host", SCENARIO_DEFAULTS["host"])
     cfg.setdefault("port", SCENARIO_DEFAULTS["port"])
@@ -301,6 +422,36 @@ def main() -> int:
         "fps",
         "ego_target_speed",
         "blocker_distance",
+        "traffic_spawn_spacing",
+        "traffic_spawn_min_gap",
+        "traffic_follow_distance_min",
+        "traffic_follow_distance_max",
+        "traffic_speed_diff_min",
+        "traffic_speed_diff_max",
+        "blocker_speed_diff",
+        "traffic_control_mode",
+        "traffic_idm_time_headway",
+        "traffic_idm_min_gap",
+        "traffic_idm_max_accel",
+        "traffic_idm_comfortable_decel",
+        "traffic_idm_emergency_decel",
+        "traffic_idm_update_hz",
+        "traffic_perception_distance",
+        "traffic_path_step",
+        "traffic_lookahead_min",
+        "traffic_lookahead_max",
+        "traffic_steering_gain",
+        "traffic_use_carla_pid",
+        "roi_recycle_margin",
+        "support_traffic_enabled",
+        "support_observation_range",
+        "support_min_observed_vehicles",
+        "support_cooldown_time",
+        "support_front_distance",
+        "support_front_speed_diff",
+        "support_adjacent_rear_gap_factor",
+        "support_safe_distance_per_kmh",
+        "support_max_actors",
         "carla_root",
         "host",
         "port",

@@ -23,6 +23,9 @@ METRICS = [
     "ego_p95_filtered_kinematic_jerk_mps3",
     "ego_max_raw_carla_jerk_mps3",
     "lag_max_deceleration_mps2",
+    "lag_max_comfort_deceleration_mps2",
+    "lag_max_observed_deceleration_mps2",
+    "lag_max_raw_deceleration_mps2",
     "lag_window_count",
     "lane_change_count",
 ]
@@ -96,6 +99,8 @@ def write_markdown(path: Path, rows):
         "ego_p95_jerk_mps3_median",
         "ego_p95_filtered_kinematic_jerk_mps3_median",
         "lag_max_deceleration_mps2_min",
+        "lag_max_observed_deceleration_mps2_min",
+        "lag_max_raw_deceleration_mps2_min",
         "lag_window_count_mean",
         "lane_change_count_mean",
     ]
@@ -131,6 +136,7 @@ def make_plots(rows, out_dir: Path):
         ("box_ego_p95_jerk.png", ["ego_p95_jerk_mps3"]),
         ("box_ego_kinematic_jerk_diagnostic.png", ["ego_p95_filtered_kinematic_jerk_mps3"]),
         ("violin_lag_max_decel.png", ["lag_max_deceleration_mps2"]),
+        ("violin_lag_observed_decel_diagnostic.png", ["lag_max_observed_deceleration_mps2"]),
     ]
     for filename, metrics in plot_specs:
         fig, axes = plt.subplots(1, len(metrics), figsize=(6 * len(metrics), 4), squeeze=False)
